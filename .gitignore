@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.pyc
+*.jsonl
+samples/*.har
+.pytest_cache/
