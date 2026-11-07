@@ -9,6 +9,10 @@ STATIC_EXTENSIONS = {
     ".map", ".woff", ".woff2", ".ttf", ".eot", ".mp4", ".mp3", ".html",
 }
 API_CONTENT_TYPES = ("application/json", "application/xml", "text/xml", "+json")
+# Folders that hold static files, not APIs.
+STATIC_DIR_HINTS = ("/assets/", "/static/", "/images/", "/img/", "/fonts/", "/css/", "/js/")
+# 304 = "not modified" (a cached file, no real data); 101 = websocket upgrade.
+IGNORED_STATUS = {304, 101}
 
 
 @dataclass
@@ -30,6 +34,10 @@ def is_api_event(event, config: FilterConfig | None = None) -> bool:
 
     path = parsed.path.lower()
     if any(path.endswith(ext) for ext in STATIC_EXTENSIONS):
+        return False
+    if any(hint in path for hint in STATIC_DIR_HINTS):
+        return False
+    if event.status_code in IGNORED_STATUS:
         return False
 
     ctype = event.response_headers.get("content-type", "").lower()

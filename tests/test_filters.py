@@ -36,3 +36,20 @@ def test_host_include_and_exclude():
 
 def test_empty_response_without_content_type_kept():
     assert is_api_event(ev("http://h/books/1", None, ""))
+
+
+def test_cached_static_304_dropped():
+    e = ev("http://h/assets/public/images/products/apple_juice", None, "")
+    e.status_code = 304
+    assert not is_api_event(e)
+
+
+def test_static_dirs_dropped_even_without_extension():
+    assert not is_api_event(ev("http://h/assets/logo", None, ""))
+
+
+def test_304_and_websocket_ignored():
+    for code in (304, 101):
+        e = ev("http://h/socket.io", None, "")
+        e.status_code = code
+        assert not is_api_event(e)
