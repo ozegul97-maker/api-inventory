@@ -1,0 +1,3457 @@
+[
+  {
+    "host": "localhost:5000",
+    "method": "GET",
+    "pattern": "/",
+    "version": "",
+    "path_params": [],
+    "call_count": 1,
+    "distinct_paths": 1,
+    "first_seen": "2026-11-07T05:53:01.594Z",
+    "last_seen": "2026-11-07T05:53:01.594Z",
+    "status_codes": {
+      "200": 1
+    },
+    "query_params": {},
+    "request_content_types": {},
+    "request_body": {
+      "bodies": 0,
+      "fields": {}
+    },
+    "response_content_types": {
+      "application/json": 1
+    },
+    "responses": {
+      "200": {
+        "bodies": 1,
+        "fields": {
+          "message": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "help": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "vulnerable": {
+            "types": {
+              "integer": 1
+            },
+            "seen": 1
+          }
+        }
+      }
+    },
+    "auth": {
+      "authenticated": 0,
+      "anonymous": 1,
+      "anonymous_success": 1,
+      "schemes": {}
+    }
+  },
+  {
+    "host": "localhost:5000",
+    "method": "GET",
+    "pattern": "/books/v1",
+    "version": "v1",
+    "path_params": [],
+    "call_count": 1,
+    "distinct_paths": 1,
+    "first_seen": "2026-11-07T05:53:08.164Z",
+    "last_seen": "2026-11-07T05:53:08.164Z",
+    "status_codes": {
+      "200": 1
+    },
+    "query_params": {},
+    "request_content_types": {},
+    "request_body": {
+      "bodies": 0,
+      "fields": {}
+    },
+    "response_content_types": {
+      "application/json": 1
+    },
+    "responses": {
+      "200": {
+        "bodies": 1,
+        "fields": {
+          "Books": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "Books[]": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "Books[].book_title": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "Books[].user": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          }
+        }
+      }
+    },
+    "auth": {
+      "authenticated": 0,
+      "anonymous": 1,
+      "anonymous_success": 1,
+      "schemes": {}
+    }
+  },
+  {
+    "host": "localhost:5000",
+    "method": "POST",
+    "pattern": "/books/v1",
+    "version": "v1",
+    "path_params": [],
+    "call_count": 1,
+    "distinct_paths": 1,
+    "first_seen": "2026-11-07T05:53:14.410Z",
+    "last_seen": "2026-11-07T05:53:14.410Z",
+    "status_codes": {
+      "401": 1
+    },
+    "query_params": {},
+    "request_content_types": {
+      "application/json": 1
+    },
+    "request_body": {
+      "bodies": 1,
+      "fields": {
+        "book_title": {
+          "types": {
+            "string": 1
+          },
+          "seen": 1
+        },
+        "secret": {
+          "types": {
+            "string": 1
+          },
+          "seen": 1
+        }
+      }
+    },
+    "response_content_types": {
+      "application/problem+json": 1
+    },
+    "responses": {
+      "401": {
+        "bodies": 1,
+        "fields": {
+          "detail": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "status": {
+            "types": {
+              "integer": 1
+            },
+            "seen": 1
+          },
+          "title": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          }
+        }
+      }
+    },
+    "auth": {
+      "authenticated": 0,
+      "anonymous": 1,
+      "anonymous_success": 0,
+      "schemes": {}
+    }
+  },
+  {
+    "host": "localhost:5000",
+    "method": "GET",
+    "pattern": "/books/v1/bookTitle77",
+    "version": "v1",
+    "path_params": [],
+    "call_count": 1,
+    "distinct_paths": 1,
+    "first_seen": "2026-11-07T05:53:19.797Z",
+    "last_seen": "2026-11-07T05:53:19.797Z",
+    "status_codes": {
+      "401": 1
+    },
+    "query_params": {},
+    "request_content_types": {},
+    "request_body": {
+      "bodies": 0,
+      "fields": {}
+    },
+    "response_content_types": {
+      "application/problem+json": 1
+    },
+    "responses": {
+      "401": {
+        "bodies": 1,
+        "fields": {
+          "detail": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "status": {
+            "types": {
+              "integer": 1
+            },
+            "seen": 1
+          },
+          "title": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          }
+        }
+      }
+    },
+    "auth": {
+      "authenticated": 0,
+      "anonymous": 1,
+      "anonymous_success": 0,
+      "schemes": {}
+    }
+  },
+  {
+    "host": "localhost:5000",
+    "method": "GET",
+    "pattern": "/createdb",
+    "version": "",
+    "path_params": [],
+    "call_count": 1,
+    "distinct_paths": 1,
+    "first_seen": "2026-11-07T05:53:27.962Z",
+    "last_seen": "2026-11-07T05:53:27.962Z",
+    "status_codes": {
+      "200": 1
+    },
+    "query_params": {},
+    "request_content_types": {},
+    "request_body": {
+      "bodies": 0,
+      "fields": {}
+    },
+    "response_content_types": {
+      "application/json": 1
+    },
+    "responses": {
+      "200": {
+        "bodies": 1,
+        "fields": {
+          "message": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          }
+        }
+      }
+    },
+    "auth": {
+      "authenticated": 0,
+      "anonymous": 1,
+      "anonymous_success": 1,
+      "schemes": {}
+    }
+  },
+  {
+    "host": "localhost:5000",
+    "method": "GET",
+    "pattern": "/me",
+    "version": "",
+    "path_params": [],
+    "call_count": 2,
+    "distinct_paths": 1,
+    "first_seen": "2026-11-07T05:53:33.536Z",
+    "last_seen": "2026-11-07T05:54:39.490Z",
+    "status_codes": {
+      "401": 2
+    },
+    "query_params": {},
+    "request_content_types": {},
+    "request_body": {
+      "bodies": 0,
+      "fields": {}
+    },
+    "response_content_types": {
+      "application/problem+json": 2
+    },
+    "responses": {
+      "401": {
+        "bodies": 2,
+        "fields": {
+          "detail": {
+            "types": {
+              "string": 2
+            },
+            "seen": 2
+          },
+          "status": {
+            "types": {
+              "integer": 2
+            },
+            "seen": 2
+          },
+          "title": {
+            "types": {
+              "string": 2
+            },
+            "seen": 2
+          },
+          "type": {
+            "types": {
+              "string": 2
+            },
+            "seen": 2
+          }
+        }
+      }
+    },
+    "auth": {
+      "authenticated": 0,
+      "anonymous": 2,
+      "anonymous_success": 0,
+      "schemes": {}
+    }
+  },
+  {
+    "host": "localhost:5000",
+    "method": "GET",
+    "pattern": "/openapi.json",
+    "version": "",
+    "path_params": [],
+    "call_count": 1,
+    "distinct_paths": 1,
+    "first_seen": "2026-11-07T05:52:54.467Z",
+    "last_seen": "2026-11-07T05:52:54.467Z",
+    "status_codes": {
+      "200": 1
+    },
+    "query_params": {},
+    "request_content_types": {},
+    "request_body": {
+      "bodies": 0,
+      "fields": {}
+    },
+    "response_content_types": {
+      "application/json": 1
+    },
+    "responses": {
+      "200": {
+        "bodies": 1,
+        "fields": {
+          "components": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "components.securitySchemes": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "components.securitySchemes.bearerAuth": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "components.securitySchemes.bearerAuth.bearerFormat": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "components.securitySchemes.bearerAuth.scheme": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "components.securitySchemes.bearerAuth.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "components.securitySchemes.bearerAuth.x-bearerInfoFunc": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "info": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "info.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "info.title": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "info.version": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "openapi": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./.get": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./.get.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./.get.operationId": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./.get.responses": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./.get.responses.200": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./.get.responses.200.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./.get.responses.200.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./.get.responses.200.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./.get.responses.200.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./.get.responses.200.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./.get.responses.200.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./.get.summary": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./.get.tags": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./.get.tags[]": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.get": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.get.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.get.operationId": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.get.responses": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.get.responses.200": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.get.responses.200.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.get.responses.200.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.get.responses.200.content.application/json.example": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.get.responses.200.content.application/json.example.Books": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.get.responses.200.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.get.responses.200.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.get.responses.200.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.get.responses.200.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.get.summary": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.get.tags": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.get.tags[]": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.operationId": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.requestBody": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.requestBody.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.requestBody.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.requestBody.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.requestBody.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.requestBody.content.application/json.schema.properties.book_title": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.requestBody.content.application/json.schema.properties.secret": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.requestBody.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.requestBody.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.requestBody.required": {
+            "types": {
+              "boolean": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.responses": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.responses.200": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.responses.200.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.responses.200.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.responses.200.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.responses.200.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.responses.200.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.responses.200.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.responses.400": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.responses.400.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.responses.400.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.responses.400.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.responses.400.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.responses.400.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.responses.400.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.responses.401": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.responses.401.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.responses.401.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.responses.401.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.responses.401.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.responses.401.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.responses.401.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.security": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.security[]": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.security[].bearerAuth": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.summary": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.tags": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1.post.tags[]": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.operationId": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.parameters": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.parameters[]": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.parameters[].description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.parameters[].in": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.parameters[].name": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.parameters[].required": {
+            "types": {
+              "boolean": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.parameters[].schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.parameters[].schema.example": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.parameters[].schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.responses": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.responses.200": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.responses.200.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.responses.200.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.responses.200.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.responses.200.content.application/json.schema.items": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.responses.200.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.responses.200.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.responses.401": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.responses.401.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.responses.401.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.responses.401.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.responses.401.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.responses.401.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.responses.401.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.responses.404": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.responses.404.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.responses.404.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.responses.404.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.responses.404.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.responses.404.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.responses.404.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.security": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.security[]": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.security[].bearerAuth": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.summary": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.tags": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./books/v1/{book_title}.get.tags[]": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./createdb": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./createdb.get": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./createdb.get.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./createdb.get.operationId": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./createdb.get.responses": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./createdb.get.responses.200": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./createdb.get.responses.200.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./createdb.get.responses.200.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./createdb.get.responses.200.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./createdb.get.responses.200.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./createdb.get.responses.200.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./createdb.get.responses.200.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./createdb.get.summary": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./createdb.get.tags": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./createdb.get.tags[]": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./me": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./me.get": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./me.get.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./me.get.operationId": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./me.get.responses": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./me.get.responses.200": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./me.get.responses.200.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./me.get.responses.200.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./me.get.responses.200.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./me.get.responses.200.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./me.get.responses.200.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./me.get.responses.200.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./me.get.responses.401": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./me.get.responses.401.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./me.get.responses.401.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./me.get.responses.401.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./me.get.responses.401.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./me.get.responses.401.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./me.get.responses.401.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./me.get.security": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./me.get.security[]": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./me.get.security[].bearerAuth": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./me.get.summary": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./me.get.tags": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./me.get.tags[]": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1.get": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1.get.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1.get.operationId": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1.get.responses": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1.get.responses.200": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1.get.responses.200.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1.get.responses.200.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1.get.responses.200.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1.get.responses.200.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1.get.responses.200.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1.get.responses.200.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1.get.summary": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1.get.tags": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1.get.tags[]": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/_debug": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/_debug.get": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/_debug.get.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/_debug.get.operationId": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/_debug.get.responses": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/_debug.get.responses.200": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/_debug.get.responses.200.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/_debug.get.responses.200.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/_debug.get.responses.200.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/_debug.get.responses.200.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/_debug.get.responses.200.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/_debug.get.responses.200.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/_debug.get.summary": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/_debug.get.tags": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/_debug.get.tags[]": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.operationId": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.requestBody": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.requestBody.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.requestBody.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.requestBody.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.requestBody.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.requestBody.content.application/json.schema.properties.password": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.requestBody.content.application/json.schema.properties.username": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.requestBody.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.requestBody.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.requestBody.required": {
+            "types": {
+              "boolean": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.responses": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.responses.200": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.responses.200.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.responses.200.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.responses.200.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.responses.200.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.responses.200.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.responses.200.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.responses.400": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.responses.400.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.responses.400.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.responses.400.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.responses.400.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.responses.400.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.responses.400.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.summary": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.tags": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/login.post.tags[]": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.operationId": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.requestBody": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.requestBody.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.requestBody.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.requestBody.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.requestBody.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.requestBody.content.application/json.schema.properties.email": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.requestBody.content.application/json.schema.properties.password": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.requestBody.content.application/json.schema.properties.username": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.requestBody.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.requestBody.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.requestBody.required": {
+            "types": {
+              "boolean": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.responses": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.responses.200": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.responses.200.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.responses.200.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.responses.200.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.responses.200.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.responses.200.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.responses.200.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.responses.400": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.responses.400.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.responses.400.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.summary": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.tags": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/register.post.tags[]": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.operationId": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.parameters": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.parameters[]": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.parameters[].description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.parameters[].in": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.parameters[].name": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.parameters[].required": {
+            "types": {
+              "boolean": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.parameters[].schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.parameters[].schema.example": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.parameters[].schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.responses": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.responses.200": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.responses.200.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.responses.200.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.responses.200.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.responses.200.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.responses.200.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.responses.200.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.responses.401": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.responses.401.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.responses.401.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.responses.401.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.responses.401.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.responses.401.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.responses.401.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.responses.404": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.responses.404.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.responses.404.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.responses.404.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.responses.404.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.responses.404.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.responses.404.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.security": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.security[]": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.security[].bearerAuth": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.summary": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.tags": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.delete.tags[]": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.operationId": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.parameters": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.parameters[]": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.parameters[].description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.parameters[].in": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.parameters[].name": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.parameters[].required": {
+            "types": {
+              "boolean": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.parameters[].schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.parameters[].schema.example": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.parameters[].schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.responses": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.responses.200": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.responses.200.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.responses.200.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.responses.200.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.responses.200.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.responses.200.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.responses.200.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.responses.404": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.responses.404.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.responses.404.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.responses.404.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.responses.404.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.responses.404.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.responses.404.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.summary": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.tags": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}.get.tags[]": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.operationId": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.parameters": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.parameters[]": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.parameters[].description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.parameters[].in": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.parameters[].name": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.parameters[].required": {
+            "types": {
+              "boolean": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.parameters[].schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.parameters[].schema.example": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.parameters[].schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.requestBody": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.requestBody.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.requestBody.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.requestBody.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.requestBody.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.requestBody.content.application/json.schema.properties.email": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.requestBody.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.requestBody.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.requestBody.required": {
+            "types": {
+              "boolean": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.responses": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.responses.204": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.responses.204.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.responses.204.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.responses.400": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.responses.400.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.responses.400.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.responses.400.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.responses.400.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.responses.400.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.responses.400.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.responses.401": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.responses.401.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.responses.401.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.responses.401.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.responses.401.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.responses.401.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.responses.401.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.security": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.security[]": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.security[].bearerAuth": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.summary": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.tags": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/email.put.tags[]": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.operationId": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.parameters": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.parameters[]": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.parameters[].description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.parameters[].in": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.parameters[].name": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.parameters[].required": {
+            "types": {
+              "boolean": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.parameters[].schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.parameters[].schema.example": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.parameters[].schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.requestBody": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.requestBody.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.requestBody.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.requestBody.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.requestBody.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.requestBody.content.application/json.schema.properties.password": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.requestBody.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.requestBody.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.requestBody.required": {
+            "types": {
+              "boolean": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.responses": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.responses.204": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.responses.204.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.responses.204.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.responses.400": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.responses.400.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.responses.400.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.responses.400.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.responses.400.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.responses.400.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.responses.400.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.responses.401": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.responses.401.content": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.responses.401.content.application/json": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.responses.401.content.application/json.schema": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.responses.401.content.application/json.schema.properties": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.responses.401.content.application/json.schema.type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.responses.401.description": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.security": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.security[]": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.security[].bearerAuth": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.summary": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.tags": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "paths./users/v1/{username}/password.put.tags[]": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "servers": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "servers[]": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "servers[].url": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          }
+        }
+      }
+    },
+    "auth": {
+      "authenticated": 0,
+      "anonymous": 1,
+      "anonymous_success": 1,
+      "schemes": {}
+    }
+  },
+  {
+    "host": "localhost:5000",
+    "method": "GET",
+    "pattern": "/users/v1",
+    "version": "v1",
+    "path_params": [],
+    "call_count": 1,
+    "distinct_paths": 1,
+    "first_seen": "2026-11-07T05:53:39.146Z",
+    "last_seen": "2026-11-07T05:53:39.146Z",
+    "status_codes": {
+      "200": 1
+    },
+    "query_params": {},
+    "request_content_types": {},
+    "request_body": {
+      "bodies": 0,
+      "fields": {}
+    },
+    "response_content_types": {
+      "application/json": 1
+    },
+    "responses": {
+      "200": {
+        "bodies": 1,
+        "fields": {
+          "users": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "users[]": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "users[].email": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "users[].username": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          }
+        }
+      }
+    },
+    "auth": {
+      "authenticated": 0,
+      "anonymous": 1,
+      "anonymous_success": 1,
+      "schemes": {}
+    }
+  },
+  {
+    "host": "localhost:5000",
+    "method": "GET",
+    "pattern": "/users/v1/_debug",
+    "version": "v1",
+    "path_params": [],
+    "call_count": 1,
+    "distinct_paths": 1,
+    "first_seen": "2026-11-07T05:53:43.028Z",
+    "last_seen": "2026-11-07T05:53:43.028Z",
+    "status_codes": {
+      "200": 1
+    },
+    "query_params": {},
+    "request_content_types": {},
+    "request_body": {
+      "bodies": 0,
+      "fields": {}
+    },
+    "response_content_types": {
+      "application/json": 1
+    },
+    "responses": {
+      "200": {
+        "bodies": 1,
+        "fields": {
+          "users": {
+            "types": {
+              "array": 1
+            },
+            "seen": 1
+          },
+          "users[]": {
+            "types": {
+              "object": 1
+            },
+            "seen": 1
+          },
+          "users[].admin": {
+            "types": {
+              "boolean": 1
+            },
+            "seen": 1
+          },
+          "users[].email": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "users[].password": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "users[].username": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          }
+        }
+      }
+    },
+    "auth": {
+      "authenticated": 0,
+      "anonymous": 1,
+      "anonymous_success": 1,
+      "schemes": {}
+    }
+  },
+  {
+    "host": "localhost:5000",
+    "method": "POST",
+    "pattern": "/users/v1/login",
+    "version": "v1",
+    "path_params": [],
+    "call_count": 1,
+    "distinct_paths": 1,
+    "first_seen": "2026-11-07T05:53:47.992Z",
+    "last_seen": "2026-11-07T05:53:47.992Z",
+    "status_codes": {
+      "200": 1
+    },
+    "query_params": {},
+    "request_content_types": {
+      "application/json": 1
+    },
+    "request_body": {
+      "bodies": 1,
+      "fields": {
+        "password": {
+          "types": {
+            "string": 1
+          },
+          "seen": 1
+        },
+        "username": {
+          "types": {
+            "string": 1
+          },
+          "seen": 1
+        }
+      }
+    },
+    "response_content_types": {
+      "application/json": 1
+    },
+    "responses": {
+      "200": {
+        "bodies": 1,
+        "fields": {
+          "auth_token": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "message": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "status": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          }
+        }
+      }
+    },
+    "auth": {
+      "authenticated": 0,
+      "anonymous": 1,
+      "anonymous_success": 1,
+      "schemes": {}
+    }
+  },
+  {
+    "host": "localhost:5000",
+    "method": "POST",
+    "pattern": "/users/v1/register",
+    "version": "v1",
+    "path_params": [],
+    "call_count": 1,
+    "distinct_paths": 1,
+    "first_seen": "2026-11-07T05:53:54.255Z",
+    "last_seen": "2026-11-07T05:53:54.255Z",
+    "status_codes": {
+      "200": 1
+    },
+    "query_params": {},
+    "request_content_types": {
+      "application/json": 1
+    },
+    "request_body": {
+      "bodies": 1,
+      "fields": {
+        "email": {
+          "types": {
+            "string": 1
+          },
+          "seen": 1
+        },
+        "password": {
+          "types": {
+            "string": 1
+          },
+          "seen": 1
+        },
+        "username": {
+          "types": {
+            "string": 1
+          },
+          "seen": 1
+        }
+      }
+    },
+    "response_content_types": {
+      "application/json": 1
+    },
+    "responses": {
+      "200": {
+        "bodies": 1,
+        "fields": {
+          "status": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "message": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          }
+        }
+      }
+    },
+    "auth": {
+      "authenticated": 0,
+      "anonymous": 1,
+      "anonymous_success": 1,
+      "schemes": {}
+    }
+  },
+  {
+    "host": "localhost:5000",
+    "method": "DELETE",
+    "pattern": "/users/v1/{user}",
+    "version": "v1",
+    "path_params": [
+      "user"
+    ],
+    "call_count": 1,
+    "distinct_paths": 1,
+    "first_seen": "2026-11-07T05:54:02.548Z",
+    "last_seen": "2026-11-07T05:54:02.548Z",
+    "status_codes": {
+      "401": 1
+    },
+    "query_params": {},
+    "request_content_types": {},
+    "request_body": {
+      "bodies": 0,
+      "fields": {}
+    },
+    "response_content_types": {
+      "application/problem+json": 1
+    },
+    "responses": {
+      "401": {
+        "bodies": 1,
+        "fields": {
+          "detail": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "status": {
+            "types": {
+              "integer": 1
+            },
+            "seen": 1
+          },
+          "title": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          }
+        }
+      }
+    },
+    "auth": {
+      "authenticated": 0,
+      "anonymous": 1,
+      "anonymous_success": 0,
+      "schemes": {}
+    }
+  },
+  {
+    "host": "localhost:5000",
+    "method": "GET",
+    "pattern": "/users/v1/{user}",
+    "version": "v1",
+    "path_params": [
+      "user"
+    ],
+    "call_count": 1,
+    "distinct_paths": 1,
+    "first_seen": "2026-11-07T05:54:10.208Z",
+    "last_seen": "2026-11-07T05:54:10.208Z",
+    "status_codes": {
+      "200": 1
+    },
+    "query_params": {},
+    "request_content_types": {},
+    "request_body": {
+      "bodies": 0,
+      "fields": {}
+    },
+    "response_content_types": {
+      "application/json": 1
+    },
+    "responses": {
+      "200": {
+        "bodies": 1,
+        "fields": {
+          "username": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "email": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          }
+        }
+      }
+    },
+    "auth": {
+      "authenticated": 0,
+      "anonymous": 1,
+      "anonymous_success": 1,
+      "schemes": {}
+    }
+  },
+  {
+    "host": "localhost:5000",
+    "method": "PUT",
+    "pattern": "/users/v1/{user}/email",
+    "version": "v1",
+    "path_params": [
+      "user"
+    ],
+    "call_count": 2,
+    "distinct_paths": 2,
+    "first_seen": "2026-11-07T05:54:19.268Z",
+    "last_seen": "2026-11-07T05:54:32.477Z",
+    "status_codes": {
+      "401": 2
+    },
+    "query_params": {},
+    "request_content_types": {
+      "application/json": 2
+    },
+    "request_body": {
+      "bodies": 2,
+      "fields": {
+        "email": {
+          "types": {
+            "string": 2
+          },
+          "seen": 2
+        }
+      }
+    },
+    "response_content_types": {
+      "application/problem+json": 2
+    },
+    "responses": {
+      "401": {
+        "bodies": 2,
+        "fields": {
+          "detail": {
+            "types": {
+              "string": 2
+            },
+            "seen": 2
+          },
+          "status": {
+            "types": {
+              "integer": 2
+            },
+            "seen": 2
+          },
+          "title": {
+            "types": {
+              "string": 2
+            },
+            "seen": 2
+          },
+          "type": {
+            "types": {
+              "string": 2
+            },
+            "seen": 2
+          }
+        }
+      }
+    },
+    "auth": {
+      "authenticated": 0,
+      "anonymous": 2,
+      "anonymous_success": 0,
+      "schemes": {}
+    }
+  },
+  {
+    "host": "localhost:5000",
+    "method": "PUT",
+    "pattern": "/users/v1/{user}/password",
+    "version": "v1",
+    "path_params": [
+      "user"
+    ],
+    "call_count": 1,
+    "distinct_paths": 1,
+    "first_seen": "2026-11-07T05:54:49.847Z",
+    "last_seen": "2026-11-07T05:54:49.847Z",
+    "status_codes": {
+      "401": 1
+    },
+    "query_params": {},
+    "request_content_types": {
+      "application/json": 1
+    },
+    "request_body": {
+      "bodies": 1,
+      "fields": {
+        "password": {
+          "types": {
+            "string": 1
+          },
+          "seen": 1
+        }
+      }
+    },
+    "response_content_types": {
+      "application/problem+json": 1
+    },
+    "responses": {
+      "401": {
+        "bodies": 1,
+        "fields": {
+          "detail": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "status": {
+            "types": {
+              "integer": 1
+            },
+            "seen": 1
+          },
+          "title": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          },
+          "type": {
+            "types": {
+              "string": 1
+            },
+            "seen": 1
+          }
+        }
+      }
+    },
+    "auth": {
+      "authenticated": 0,
+      "anonymous": 1,
+      "anonymous_success": 0,
+      "schemes": {}
+    }
+  }
+]
