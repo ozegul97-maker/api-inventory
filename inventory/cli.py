@@ -70,11 +70,21 @@ def main(argv=None) -> int:
     p.add_argument("jsonl_file")
     p.add_argument("--detail", action="store_true", help="show parameters and fields per endpoint")
     p.add_argument("-o", "--output", help="also write the inventory as JSON")
+    p.add_argument("--spec", help="OpenAPI file: use its paths to recognise variables (spec-guided)")
     p.add_argument("--min-distinct", type=int, default=8)
     p.add_argument("--min-distinct-data", type=int, default=2)
     args = p.parse_args(argv)
 
-    endpoints = InventoryBuilder(args.min_distinct, args.min_distinct_data).build(load_events(args.jsonl_file))
+    templates = None
+    if args.spec:
+        from specdiff.spec import SpecError, load_spec, parse_spec, spec_templates
+        try:
+            templates = spec_templates(parse_spec(load_spec(args.spec)))
+        except SpecError as e:
+            print(f"Error: {e}", file=sys.stderr)
+            return 1
+    endpoints = InventoryBuilder(args.min_distinct, args.min_distinct_data).build(
+        load_events(args.jsonl_file), templates=templates)
     print_table(endpoints)
     if args.detail:
         print_detail(endpoints)

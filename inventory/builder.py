@@ -5,7 +5,7 @@ import re
 from collections import defaultdict
 from urllib.parse import parse_qsl, urlparse
 
-from normalizer import PathLearner
+from normalizer import PathLearner, TemplateMatcher
 
 from .auth import detect_auth
 from .models import Endpoint
@@ -23,7 +23,10 @@ class InventoryBuilder:
         self.min_distinct = min_distinct
         self.min_distinct_data = min_distinct_data
 
-    def build(self, events) -> list:
+    def build(self, events, templates=None) -> list:
+        """templates: optional list of path templates from an OpenAPI spec. Paths that
+        match one use the spec's pattern; the rest go through the learner."""
+        matcher = TemplateMatcher(templates) if templates else None
         by_host = defaultdict(list)
         for ev in events:
             by_host[urlparse(ev.url).netloc.lower()].append(ev)
@@ -31,10 +34,15 @@ class InventoryBuilder:
         result = []
         for host, evs in sorted(by_host.items()):
             learner = PathLearner(self.min_distinct, self.min_distinct_data)
-            for ev in evs:
-                learner.add(ev.method, urlparse(ev.url).path)
+            spec_hit = [matcher.match(urlparse(ev.url).path) if matcher else None for ev in evs]
+            for ev, hit in zip(evs, spec_hit):
+                if hit is None:
+                    learner.add(ev.method, urlparse(ev.url).path)
+            learned = iter(learner.normalize_all())
+            patterns = [(ev.method.upper(), hit) if hit else next(learned)
+                        for ev, hit in zip(evs, spec_hit)]
             table, raw_paths = {}, defaultdict(set)
-            for ev, (method, pattern) in zip(evs, learner.normalize_all()):
+            for ev, (method, pattern) in zip(evs, patterns):
                 ep = table.get((method, pattern))
                 if ep is None:
                     ep = table[(method, pattern)] = self._new(host, method, pattern)
