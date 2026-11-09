@@ -23,35 +23,46 @@ class InventoryBuilder:
         self.min_distinct = min_distinct
         self.min_distinct_data = min_distinct_data
 
-    def build(self, events, templates=None) -> list:
-        """templates: optional list of path templates from an OpenAPI spec. Paths that
-        match one use the spec's pattern; the rest go through the learner."""
+    def assign(self, events, templates=None) -> list:
+        """Return (host, METHOD, pattern) for every event, in the same order.
+        templates: optional path templates from an OpenAPI spec. Paths that match one
+        use the spec's pattern; the rest go through the learner."""
         matcher = TemplateMatcher(templates) if templates else None
         by_host = defaultdict(list)
-        for ev in events:
-            by_host[urlparse(ev.url).netloc.lower()].append(ev)
+        for i, ev in enumerate(events):
+            by_host[urlparse(ev.url).netloc.lower()].append(i)
 
-        result = []
-        for host, evs in sorted(by_host.items()):
+        out = [None] * len(events)
+        for host, idxs in by_host.items():
             learner = PathLearner(self.min_distinct, self.min_distinct_data)
-            spec_hit = [matcher.match(urlparse(ev.url).path) if matcher else None for ev in evs]
-            for ev, hit in zip(evs, spec_hit):
-                if hit is None:
-                    learner.add(ev.method, urlparse(ev.url).path)
+            hits = {}
+            for i in idxs:
+                path = urlparse(events[i].url).path
+                hits[i] = matcher.match(path) if matcher else None
+                if hits[i] is None:
+                    learner.add(events[i].method, path)
             learned = iter(learner.normalize_all())
-            patterns = [(ev.method.upper(), hit) if hit else next(learned)
-                        for ev, hit in zip(evs, spec_hit)]
-            table, raw_paths = {}, defaultdict(set)
-            for ev, (method, pattern) in zip(evs, patterns):
-                ep = table.get((method, pattern))
-                if ep is None:
-                    ep = table[(method, pattern)] = self._new(host, method, pattern)
-                self._add_event(ep, ev)
-                raw_paths[(method, pattern)].add(urlparse(ev.url).path)
-            for key, ep in table.items():
-                ep.distinct_paths = len(raw_paths[key])
-            result.extend(table.values())
-        return sorted(result, key=lambda e: (e.host, e.pattern, e.method))
+            for i in idxs:
+                if hits[i]:
+                    out[i] = (host, events[i].method.upper(), hits[i])
+                else:
+                    method, pattern = next(learned)
+                    out[i] = (host, method, pattern)
+        return out
+
+    def build(self, events, templates=None) -> list:
+        events = list(events)
+        table, raw_paths = {}, defaultdict(set)
+        for ev, key in zip(events, self.assign(events, templates)):
+            host, method, pattern = key
+            ep = table.get(key)
+            if ep is None:
+                ep = table[key] = self._new(host, method, pattern)
+            self._add_event(ep, ev)
+            raw_paths[key].add(urlparse(ev.url).path)
+        for key, ep in table.items():
+            ep.distinct_paths = len(raw_paths[key])
+        return sorted(table.values(), key=lambda e: (e.host, e.pattern, e.method))
 
     # ------------------------------------------------------------------
     @staticmethod

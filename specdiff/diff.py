@@ -183,5 +183,7 @@ def diff_inventory(endpoints, operations, host: str = "", ignore=()) -> DiffResu
                 "In the spec but never seen in traffic (unused, or just not exercised yet)",
                 {"deprecated": op.deprecated}))
 
+    for f in res.findings:
+        f.host = host
     res.findings.sort(key=lambda x: (-SEVERITY_ORDER.index(x.severity), x.kind, x.pattern, x.method))
     return res

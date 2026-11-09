@@ -13,6 +13,7 @@ class Finding:
     pattern: str
     message: str
     details: dict = field(default_factory=dict)
+    host: str = ""
 
 
 @dataclass

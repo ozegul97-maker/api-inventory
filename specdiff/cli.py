@@ -33,6 +33,21 @@ TITLES = {
 }
 
 
+def print_grouped(items) -> None:
+    """Same problem on many endpoints -> show it once."""
+    groups = {}
+    for f in items:
+        groups.setdefault((f.severity, f.message), []).append(f)
+    for (severity, message), fs in groups.items():
+        if len(fs) == 1:
+            print(f"  [{severity:<8}] {fs[0].method:<7} {fs[0].pattern}")
+        else:
+            names = ", ".join(f"{x.method} {x.pattern}" for x in fs[:3])
+            more = f", +{len(fs) - 3} more" if len(fs) > 3 else ""
+            print(f"  [{severity:<8}] {len(fs)} endpoints ({names}{more})")
+        print(f"             {message}")
+
+
 def print_result(res, spec_name: str) -> None:
     print(f"\n=== {res.host or 'all hosts'}  vs  {spec_name} ===")
     cov = round(100 * len(res.matched) / res.spec_operations) if res.spec_operations else 0
@@ -48,17 +63,7 @@ def print_result(res, spec_name: str) -> None:
         if not items:
             continue
         print(f"\n{title}: {len(items)}")
-        groups = {}                      # same problem on many endpoints -> show once
-        for f in items:
-            groups.setdefault((f.severity, f.message), []).append(f)
-        for (severity, message), fs in groups.items():
-            if len(fs) == 1:
-                print(f"  [{severity:<8}] {fs[0].method:<7} {fs[0].pattern}")
-            else:
-                names = ", ".join(f"{x.method} {x.pattern}" for x in fs[:3])
-                more = f", +{len(fs) - 3} more" if len(fs) > 3 else ""
-                print(f"  [{severity:<8}] {len(fs)} endpoints ({names}{more})")
-            print(f"             {message}")
+        print_grouped(items)
 
 
 def main(argv=None) -> int:
