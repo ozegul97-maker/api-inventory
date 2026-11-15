@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{% endblock %} · API Inventory</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="5" fill="#f2b705"/><path d="M16 6l9 10-9 10-9-10z" fill="#1d2226"/><path d="M16 11v10M12 16h8" stroke="#f2b705" stroke-width="2.2"/></svg>API Inventory</a>
+  <span class="grow"></span>
+  {% if user %}<span class="who">{{ user.username }}</span>
+  <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="linkbtn" type="submit">Sign out</button></form>{% endif %}
+</div></header>
+{% if project %}
+<nav class="tabs" aria-label="Project"><div class="wrap">
+  {% set base = '/p/' ~ project.id %}
+  {% for key, label, href in [('dashboard','Overview',base),('catalog','Endpoints',base~'/catalog'),('findings','Findings',base~'/findings'),('spec','Spec comparison',base~'/spec'),('drift','Changes',base~'/drift'),('captures','Captures',base~'/captures'),('settings','Settings',base~'/settings')] %}
+  <a href="{{ href }}" {% if active == key %}aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</div></nav>
+{% endif %}
+<main id="main"><div class="wrap">
+{% for kind, msg in flash %}<div class="flash {{ kind }}" role="status">{{ msg }}</div>{% endfor %}
+{% block body %}{% endblock %}
+</div></main>
+<script src="/static/app.js" defer></script>
+</body></html>

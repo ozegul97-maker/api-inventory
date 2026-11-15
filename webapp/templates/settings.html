@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Settings{% endblock %}
+{% block body %}
+<div class="page-head"><h1>Settings</h1></div>
+<form method="post" action="/p/{{ project.id }}/settings" class="panel">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<div class="field"><label for="n">Project name</label><input id="n" type="text" name="name" value="{{ project.name }}" maxlength="80" required></div>
+<div class="field"><label for="pu">Endpoints that are meant to be public</label><textarea id="pu" name="public" spellcheck="false">{{ public }}</textarea><div class="hint">One path per line, for example /books/v1. Use * as a wildcard. Calls without credentials to these are not flagged as risky.</div></div>
+<div class="field"><label for="ig">Paths to ignore</label><textarea id="ig" name="ignore" spellcheck="false">{{ ignore }}</textarea><div class="hint">One path per line, for example /health. Ignored paths are left out of the inventory.</div></div>
+<button class="btn" type="submit">Save settings</button> <span class="hint">Changes apply to the next capture.</span></form>
+<form method="post" action="/p/{{ project.id }}/delete" class="panel" data-confirm="Delete this project and all its captures? This can't be undone."><h2>Delete project</h2><p>This removes the project, its captures and its finding notes.</p><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn danger" type="submit">Delete project</button></form>
+{% endblock %}

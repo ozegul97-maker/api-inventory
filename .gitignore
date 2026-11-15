@@ -4,3 +4,5 @@ __pycache__/
 *.jsonl
 samples/*.har
 .pytest_cache/
+data/
+!tests/data/*.jsonl

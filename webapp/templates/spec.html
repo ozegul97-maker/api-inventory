@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% from "_ui.html" import finding %}{% block title %}Spec comparison{% endblock %}
+{% block body %}
+<div class="page-head"><h1>Spec comparison</h1></div>
+<div class="panel"><h2>{% if project.spec_name %}Spec: {{ project.spec_name }}{% else %}Upload your API spec{% endif %}</h2>
+{% if not project.spec_name %}<p>The spec (OpenAPI or Swagger, JSON or YAML) is what the API is supposed to do. With it, the tool can show endpoints that exist in traffic but not in the spec, called shadow endpoints.</p>{% endif %}
+<form method="post" action="/p/{{ project.id }}/spec" enctype="multipart/form-data" class="filters">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<div class="search"><label for="sf">{% if project.spec_name %}Replace spec{% else %}Spec file{% endif %}</label><input id="sf" type="file" name="file" accept=".json,.yaml,.yml" required></div>
+<button class="btn" type="submit">Save spec</button></form>
+{% if project.spec_name %}<form method="post" action="/p/{{ project.id }}/spec/remove" data-confirm="Remove the spec?"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small alt" type="submit">Remove spec</button></form>{% endif %}
+<p class="hint">A new spec applies to the next capture you upload.</p></div>
+{% if project.spec_name and not capture %}<div class="empty"><p>Upload a capture to compare it with the spec.</p></div>
+{% elif info %}
+<p class="facts">The spec lists <b>{{ info.operations }}</b> operations. Traffic matched <b>{{ info.matched }}</b> of them and showed <b>{{ info.observed - info.matched }}</b> more endpoints that the spec doesn't list.</p>
+<h2>Shadow endpoints ({{ sections.shadow|length }})</h2>
+{% for f in sections.shadow %}{{ finding(f, project.id, csrf, next_url) }}{% else %}<p class="muted">None. Every endpoint seen is in the spec.</p>{% endfor %}
+<h2>Differences from the spec ({{ sections.mismatch|length }})</h2>
+{% for f in sections.mismatch %}{{ finding(f, project.id, csrf, next_url) }}{% else %}<p class="muted">None.</p>{% endfor %}
+<h2>In the spec but not seen ({{ sections.unseen|length }})</h2>
+<p class="muted">Not seen only means nobody called it during the capture. It doesn't prove the endpoint is gone.</p>
+{% for f in sections.unseen %}{{ finding(f, project.id, csrf, next_url) }}{% else %}<p class="muted">None.</p>{% endfor %}
+{% endif %}{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% from "_ui.html" import level %}{% block title %}Captures{% endblock %}
+{% block body %}
+<div class="page-head"><h1>Captures</h1></div>
+<div class="panel"><h2>Upload traffic</h2>
+<p>Export a HAR file from your browser's network tab (use "Save all as HAR with content"). To see credentials, tick "Allow to generate HAR with sensitive data" in the browser's DevTools settings first. Up to {{ max_mb }} MB.</p>
+<form method="post" action="/p/{{ project.id }}/captures" enctype="multipart/form-data">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<div class="field"><label for="f">HAR or JSONL file</label><input id="f" type="file" name="file" accept=".har,.jsonl,.ndjson,.json" required></div>
+<div class="grid2"><div class="field"><label for="lb">Label</label><input id="lb" type="text" name="label" maxlength="120" placeholder="For example: after release 2.1"></div>
+<div class="field"><label for="ho">Only this host (optional)</label><input id="ho" type="text" name="host" placeholder="localhost:5000"><div class="hint">Leave empty to keep every host.</div></div></div>
+<div class="field"><label class="check"><input type="checkbox" name="keep_all" value="1"> Keep static files too (skip the API filter)</label></div>
+<button class="btn" type="submit">Upload and analyse</button></form>
+<p class="hint">The raw requests are discarded after analysis. Only endpoint shapes and results are stored.</p></div>
+<div class="panel"><h2>Send traffic automatically</h2>
+<p>A proxy or script can post captured events to this project with your API key.</p>
+<pre class="mono scroll" style="background:#f3f5f6;padding:10px;border-radius:6px">curl -X POST {{ base_url }}/api/projects/{{ project.id }}/captures \
+  -H "X-API-Key: {{ api_key }}" -H "Content-Type: application/json" \
+  -d '{"events":[{"method":"GET","url":"http://host/users/1","status_code":200,"response_headers":{"content-type":"application/json"},"response_body":"{}"}]}'</pre>
+<form method="post" action="/account/api-key" data-confirm="The old key will stop working. Continue?"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="next" value="{{ next_url }}"><button class="btn small alt" type="submit">Create a new API key</button></form></div>
+<h2>History</h2>
+{% if history %}<div class="panel scroll"><table class="tbl"><thead><tr><th>When</th><th>Label</th><th class="num">Requests</th><th class="num">Endpoints</th><th>Highest risk</th><th></th></tr></thead><tbody>
+{% for h in history %}<tr><td>{{ h.created_at|when }}</td><td>{{ h.label }}</td><td class="num">{{ h.events }}</td><td class="num">{{ h.endpoints }}</td><td>{{ level(h.level) }} <span class="muted">{{ h.max_score }}</span></td>
+<td><form method="post" action="/p/{{ project.id }}/captures/{{ h.id }}/delete" data-confirm="Delete this capture?"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small alt" type="submit">Delete</button></form></td></tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="empty"><p>No captures yet.</p></div>{% endif %}
+{% endblock %}

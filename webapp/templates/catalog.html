@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% from "_ui.html" import level, method %}{% block title %}Endpoints{% endblock %}
+{% block body %}
+<div class="page-head"><h1>Endpoints</h1>
+{% if capture %}<span><a class="btn small alt" href="/p/{{ project.id }}/export/inventory.csv">Download CSV</a> <a class="btn small alt" href="/p/{{ project.id }}/export/openapi.json">Download OpenAPI from traffic</a></span>{% endif %}</div>
+{% if not capture %}<div class="empty"><h2>No endpoints yet</h2><p>Upload a capture first.</p><a class="btn" href="/p/{{ project.id }}/captures">Upload a capture</a></div>
+{% else %}
+<form class="filters" method="get" data-autosubmit>
+<div class="search"><label for="q">Search path</label><input id="q" type="search" name="q" value="{{ f.q }}" placeholder="/users"></div>
+<div><label for="m">Method</label><select id="m" name="method"><option value="">All</option>{% for m in methods %}<option {% if f.method == m %}selected{% endif %}>{{ m }}</option>{% endfor %}</select></div>
+<div><label for="l">Risk level</label><select id="l" name="level"><option value="">All</option>{% for l in ['critical','high','medium','low','none'] %}<option value="{{ l }}" {% if f.level == l %}selected{% endif %}>{{ l|capitalize }}</option>{% endfor %}</select></div>
+<div><label for="a">Access</label><select id="a" name="access"><option value="">All</option>{% for v, t in [('open','Answers without credentials'),('mixed','Open and protected calls'),('protected','Protected'),('unknown','Unclear')] %}<option value="{{ v }}" {% if f.access == v %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></div>
+{% if has_spec %}<div><label for="s">Spec</label><select id="s" name="spec"><option value="">All</option><option value="missing" {% if f.spec == 'missing' %}selected{% endif %}>Missing from spec</option><option value="documented" {% if f.spec == 'documented' %}selected{% endif %}>In spec</option></select></div>{% endif %}
+{% if hosts|length > 1 %}<div><label for="h">Host</label><select id="h" name="host"><option value="">All</option>{% for h in hosts %}<option {% if f.host == h %}selected{% endif %}>{{ h }}</option>{% endfor %}</select></div>{% endif %}
+<div><label for="o">Sort by</label><select id="o" name="sort"><option value="score">Risk</option><option value="calls" {% if f.sort == 'calls' %}selected{% endif %}>Calls</option><option value="path" {% if f.sort == 'path' %}selected{% endif %}>Path</option></select></div>
+<button class="btn" type="submit">Apply</button></form>
+<p class="muted">Showing {{ endpoints|length }} of {{ total }} endpoints.</p>
+{% if endpoints %}
+<div class="panel scroll"><table class="tbl"><thead><tr><th>Level</th><th class="num">Score</th><th>Endpoint</th><th>Access</th>{% if has_spec %}<th>Spec</th>{% endif %}<th class="num">Calls</th></tr></thead><tbody>
+{% for e in endpoints %}<tr><td>{{ level(e.level) }}</td><td class="num">{{ e.score }}</td>
+<td>{{ method(e.method) }} <a class="path" href="/p/{{ project.id }}/endpoints/{{ e.id }}">{{ e.pattern }}</a>{% if hosts|length > 1 %}<div class="muted">{{ e.host }}</div>{% endif %}</td>
+<td>{{ {'open':'Without credentials','mixed':'Open and protected','protected':'Protected','unknown':'Unclear'}[e.access] }}</td>
+{% if has_spec %}<td>{% if e.in_spec is none %}–{% elif e.in_spec %}Documented{% else %}<b>Missing</b>{% endif %}</td>{% endif %}
+<td class="num">{{ e.data.call_count }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="empty"><p>No endpoint matches these filters.</p><a href="/p/{{ project.id }}/catalog">Clear filters</a></div>{% endif %}
+{% endif %}
+{% endblock %}

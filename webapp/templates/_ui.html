@@ -1,0 +1,33 @@
+{% macro level(l) %}<span class="lv {{ l }}">{{ {'critical':'Critical','high':'High','medium':'Medium','low':'Low','none':'None','info':'Info'}.get(l, l) }}</span>{% endmacro %}
+{% macro method(m) %}<span class="method">{{ m }}</span>{% endmacro %}
+{% macro csrf(token) %}<input type="hidden" name="csrf" value="{{ token }}">{% endmacro %}
+{% macro finding(f, pid, csrf_token, next_url, compact=False) %}
+<article class="finding {{ f.severity }}{% if f.status not in ('open','acknowledged') %} done{% endif %}">
+  <div class="top">
+    {{ level(f.severity) }}
+    <span class="what">{{ f.kind_label }}</span>
+    {% if f.method %}<span class="method">{{ f.method }}</span><a class="path" href="/p/{{ pid }}/catalog?q={{ f.pattern|urlencode }}">{{ f.pattern }}</a>{% endif %}
+    {% if f.status != 'open' %}<span class="status-pill">{{ STATUS_LABELS[f.status] }}</span>{% endif %}
+  </div>
+  <p class="msg">{{ f.message }}</p>
+  {% if f.note %}<p class="hint">Note: {{ f.note }}</p>{% endif %}
+  <form class="inline" method="post" action="/p/{{ pid }}/findings/status">
+    {{ csrf(csrf_token) }}
+    <input type="hidden" name="fingerprint" value="{{ f.fingerprint }}">
+    <input type="hidden" name="next" value="{{ next_url }}">
+    <label class="muted" for="st-{{ f.id }}" style="margin:0;font-weight:400">Status</label>
+    <select id="st-{{ f.id }}" name="status">{% for s in STATUSES %}<option value="{{ s }}" {% if s == f.status %}selected{% endif %}>{{ STATUS_LABELS[s] }}</option>{% endfor %}</select>
+    <input type="text" name="note" value="{{ f.note }}" placeholder="Optional note" aria-label="Note" maxlength="500">
+    <button class="btn small alt" type="submit">Save</button>
+  </form>
+  {% if f.kind == 'unauthenticated_access' and f.status == 'open' %}
+  <form class="inline" method="post" action="/p/{{ pid }}/findings/public" style="margin-top:6px" data-confirm="Treat {{ f.pattern }} as intentionally public?">
+    {{ csrf(csrf_token) }}
+    <input type="hidden" name="pattern" value="{{ f.pattern }}">
+    <input type="hidden" name="fingerprint" value="{{ f.fingerprint }}">
+    <input type="hidden" name="next" value="{{ next_url }}">
+    <button class="btn small alt" type="submit">This endpoint is meant to be public</button>
+  </form>
+  {% endif %}
+</article>
+{% endmacro %}

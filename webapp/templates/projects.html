@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% from "_ui.html" import level %}{% block title %}Projects{% endblock %}
+{% block body %}
+<div class="page-head"><h1>Your APIs</h1></div>
+{% if projects %}
+<div class="panel scroll"><table class="tbl">
+<thead><tr><th>Project</th><th>Last capture</th><th class="num">Endpoints</th><th class="num">Findings</th><th>Highest risk</th></tr></thead>
+<tbody>{% for p in projects %}<tr>
+<td><a href="/p/{{ p.id }}"><b>{{ p.name }}</b></a></td>
+<td>{% if p.capture %}{{ p.capture.created_at|when }}{% else %}<span class="muted">No capture yet</span>{% endif %}</td>
+<td class="num">{{ p.capture.endpoint_count if p.capture else '–' }}</td>
+<td class="num">{{ p.capture.finding_count if p.capture else '–' }}</td>
+<td>{% if p.capture %}{{ level(p.level) }} <span class="muted">{{ p.capture.max_score }}</span>{% endif %}</td>
+</tr>{% endfor %}</tbody></table></div>
+{% else %}
+<div class="empty"><h2>Start with one API</h2><p>A project holds everything about one API: the endpoints seen in its traffic, its spec, and how it changes over time.</p></div>
+{% endif %}
+<div class="panel" style="margin-top:18px"><h2>New project</h2>
+<form method="post" action="/projects" class="filters">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<div class="search"><label for="n">Name of the API</label><input id="n" name="name" type="text" maxlength="80" required placeholder="For example: VAmPI test API"></div>
+<button class="btn" type="submit">Create project</button></form></div>
+{% endblock %}

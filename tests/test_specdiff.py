@@ -312,3 +312,23 @@ def test_cli_groups_identical_findings(tmp_path, capsys):
     assert diff_cli.main([str(j), str(s)]) == 0
     out = capsys.readouterr().out
     assert "4 endpoints (" in out and "+1 more" in out
+
+
+def test_variable_template_does_not_swallow_real_route_names():
+    m = TemplateMatcher(["/users/v1/{username}"])
+    assert m.match("/users/v1/name1") == "/users/v1/{username}"
+    for name in ("_debug", "export", "login", "admin", "me"):
+        assert m.match(f"/users/v1/{name}") is None
+
+
+def test_endpoint_missing_from_spec_is_reported_as_shadow():
+    """The planned experiment: remove /users/v1/_debug from the spec. It must show up as a shadow API."""
+    doc = json.loads(json.dumps(SPEC))
+    ops = parse_spec(doc)                                        # SPEC has no /_debug path at all
+    events = [ev("/users/v1/_debug", body='{"users": []}'), ev("/users/v1/name1", req_headers=AUTH,
+                                                                  body='{"username": "a"}')]
+    eps = InventoryBuilder().build(events, templates=spec_templates(ops))
+    res = diff_inventory(eps, ops, "h")
+    shadow = {f.pattern for f in res.by_kind("undocumented_endpoint")}
+    assert shadow == {"/users/v1/_debug"}
+    assert {"method": "GET", "pattern": "/users/v1/{username}", "spec_path": "/users/v1/{username}"} in res.matched

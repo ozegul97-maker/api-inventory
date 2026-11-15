@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% from "_ui.html" import finding %}{% block title %}Findings{% endblock %}
+{% block body %}
+<div class="page-head"><h1>Findings</h1>{% if capture %}<a class="btn small alt" href="/p/{{ project.id }}/export/findings.csv">Download CSV</a>{% endif %}</div>
+{% if not capture %}<div class="empty"><h2>No findings yet</h2><p>Upload a capture first.</p><a class="btn" href="/p/{{ project.id }}/captures">Upload a capture</a></div>
+{% else %}
+<form class="filters" method="get" data-autosubmit>
+<div class="search"><label for="q">Search</label><input id="q" type="search" name="q" value="{{ f.q }}"></div>
+<div><label for="g">Area</label><select id="g" name="group"><option value="">All</option>{% for v,t in [('security','Security'),('spec','Spec'),('drift','Changes')] %}<option value="{{ v }}" {% if f.group == v %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></div>
+<div><label for="sv">Severity</label><select id="sv" name="severity"><option value="">All</option>{% for l in ['critical','high','medium','low','info'] %}<option value="{{ l }}" {% if f.severity == l %}selected{% endif %}>{{ l|capitalize }}</option>{% endfor %}</select></div>
+<div><label for="k">Type</label><select id="k" name="kind"><option value="">All</option>{% for k in kinds %}<option value="{{ k }}" {% if f.kind == k %}selected{% endif %}>{{ kind_label(k) }}</option>{% endfor %}</select></div>
+<div><label for="st">Status</label><select id="st" name="status"><option value="active" {% if f.status == 'active' %}selected{% endif %}>Needs attention</option><option value="" {% if f.status == '' %}selected{% endif %}>All</option>{% for s in STATUSES %}<option value="{{ s }}" {% if f.status == s %}selected{% endif %}>{{ STATUS_LABELS[s] }}</option>{% endfor %}</select></div>
+<button class="btn" type="submit">Apply</button></form>
+<p class="muted">Showing {{ findings|length }} of {{ total }} findings.</p>
+{% for fi in findings %}{{ finding(fi, project.id, csrf, next_url) }}{% else %}<div class="empty"><p>Nothing matches. Change the filters to see more.</p></div>{% endfor %}
+{% endif %}{% endblock %}

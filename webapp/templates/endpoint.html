@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% from "_ui.html" import level, method, finding %}{% block title %}{{ e.method }} {{ e.pattern }}{% endblock %}
+{% macro fields(body) %}
+{% if body.fields %}<div class="scroll"><table class="tbl"><thead><tr><th>Field</th><th>Type</th><th class="num">Seen in</th></tr></thead><tbody>
+{% for name, info in body.fields.items()|sort %}<tr><td class="path">{{ name }}</td><td>{{ info.types.keys()|join(' or ') }}</td><td class="num">{{ info.seen }} of {{ body.bodies }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="muted">No JSON fields seen.</p>{% endif %}
+{% endmacro %}
+{% block body %}
+<div class="crumb"><a href="/p/{{ project.id }}/catalog">Endpoints</a></div>
+<div class="page-head"><h1>{{ method(e.method) }} <span class="path">{{ e.pattern }}</span></h1><span>{{ level(e.level) }} <b>{{ e.score }}</b></span></div>
+<div class="grid2">
+<div class="panel"><h2>Why this score</h2>
+{% if e.reasons %}<table class="tbl"><tbody>{% for r in e.reasons %}<tr><td class="num">+{{ r.points }}</td><td>{% if r.severity %}{{ level(r.severity) }} {% endif %}{{ r.message }}</td></tr>{% endfor %}</tbody></table>
+{% else %}<p>No findings, so the score is 0.</p>{% endif %}</div>
+<div class="panel"><h2>What was seen</h2><dl class="kv">
+<dt>Host</dt><dd>{{ e.host }}</dd>
+<dt>Calls</dt><dd>{{ e.data.call_count }} ({{ e.data.distinct_paths }} distinct URL{{ '' if e.data.distinct_paths == 1 else 's' }})</dd>
+<dt>Statuses</dt><dd>{% for c, n in e.data.status_codes.items() %}<span class="chip">{{ c }} × {{ n }}</span>{% endfor %}</dd>
+<dt>Credentials</dt><dd>{{ e.data.auth.authenticated }} with, {{ e.data.auth.anonymous }} without{% if e.data.auth.schemes %} ({{ e.data.auth.schemes.keys()|join(', ') }}){% endif %}</dd>
+{% if e.data.path_params %}<dt>Path variables</dt><dd>{{ e.data.path_params|join(', ') }}</dd>{% endif %}
+{% if e.data.query_params %}<dt>Query parameters</dt><dd>{% for n in e.data.query_params %}<span class="chip">{{ n }}</span>{% endfor %}</dd>{% endif %}
+<dt>First / last seen</dt><dd>{{ e.data.first_seen|when }} / {{ e.data.last_seen|when }}</dd>
+</dl></div></div>
+{% if findings %}<h2>Findings</h2>{% for f in findings %}{{ finding(f, project.id, csrf, next_url) }}{% endfor %}{% endif %}
+{% if e.data.request_body.fields %}<div class="panel"><h2>Request fields</h2>{{ fields(e.data.request_body) }}</div>{% endif %}
+{% for code, body in e.data.responses.items()|sort %}<div class="panel"><h2>Response fields, status {{ code }}</h2>{{ fields(body) }}</div>{% endfor %}
+<p class="hint">Only field names and types are stored, never the values in requests or responses.</p>
+{% endblock %}

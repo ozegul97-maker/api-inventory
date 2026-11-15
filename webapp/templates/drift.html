@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% from "_ui.html" import finding, level %}{% block title %}Changes{% endblock %}
+{% block body %}
+<div class="page-head"><h1>Changes between captures</h1></div>
+{% if not capture %}<div class="empty"><h2>Nothing to compare yet</h2><p>Upload a capture, then another later. Each capture is compared with the one before it.</p><a class="btn" href="/p/{{ project.id }}/captures">Upload a capture</a></div>
+{% else %}
+<form class="filters" method="get" data-autosubmit><div><label for="c">Capture</label><select id="c" name="capture_id">{% for h in history|reverse %}<option value="{{ h.id }}" {% if h.id == capture.id %}selected{% endif %}>{{ h.created_at|when }}: {{ h.label }}</option>{% endfor %}</select></div><button class="btn" type="submit">Show</button></form>
+{% if history and history[0].id == capture.id %}<div class="empty"><p>This is the first capture, so there is nothing before it to compare with.</p></div>
+{% else %}<p class="muted">Compared with the capture before it.</p>
+{% for f in changes %}{{ finding(f, project.id, csrf, next_url) }}{% else %}<div class="empty"><p>No changes. The API looks the same as in the previous capture.</p></div>{% endfor %}{% endif %}
+{% endif %}{% endblock %}

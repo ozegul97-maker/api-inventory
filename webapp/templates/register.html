@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Create account{% endblock %}
+{% block body %}
+<div class="panel login">
+  <h1>{% if first_run %}Create the first account{% else %}Create an account{% endif %}</h1>
+  <form method="post" action="/register">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <div class="field"><label for="u">Username</label><input id="u" name="username" type="text" autocomplete="username" required autofocus><div class="hint">3 to 32 letters, numbers, dots, dashes or underscores.</div></div>
+    <div class="field"><label for="p">Password</label><input id="p" name="password" type="password" autocomplete="new-password" required minlength="{{ min_password }}"><div class="hint">At least {{ min_password }} characters.</div></div>
+    <div class="field"><label for="p2">Repeat password</label><input id="p2" name="password2" type="password" autocomplete="new-password" required></div>
+    <button class="btn" type="submit">Create account</button> <a href="/login" style="margin-left:12px">I already have one</a>
+  </form>
+</div>{% endblock %}

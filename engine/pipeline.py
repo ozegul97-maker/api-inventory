@@ -22,10 +22,13 @@ class ScanResult:
 
 
 def run_scan(events, spec=None, public=(), ignore=(), baseline=None) -> ScanResult:
-    """events: RawEvent list.  spec: path to an OpenAPI file (optional).
+    """events: RawEvent list.  spec: path to an OpenAPI file, or an already-loaded dict (optional).
     baseline: a loaded snapshot dict (optional, enables drift).  May raise SpecError."""
     events = list(events)
-    operations = parse_spec(load_spec(spec)) if spec else None
+    if isinstance(spec, dict):               # already-loaded spec (the website stores it in its database)
+        operations = parse_spec(spec)
+    else:
+        operations = parse_spec(load_spec(spec)) if spec else None
     templates = spec_templates(operations) if operations else None
 
     builder = InventoryBuilder()

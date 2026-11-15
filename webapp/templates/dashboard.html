@@ -1,0 +1,57 @@
+{% extends "base.html" %}{% from "_ui.html" import level, method %}{% block title %}{{ project.name }}{% endblock %}
+{% block body %}
+<div class="page-head"><div><div class="crumb"><a href="/">Projects</a></div><h1>{{ project.name }}</h1></div>
+{% if capture %}<span class="muted">Latest capture: {{ capture.label }}, {{ capture.created_at|when }}</span>{% endif %}</div>
+{% if not capture %}
+<div class="empty"><h2>No traffic yet</h2><p>Upload a HAR file exported from your browser's network tab. The tool finds the endpoints, checks them, and ranks the risky ones.</p><a class="btn" href="/p/{{ project.id }}/captures">Upload a capture</a></div>
+{% else %}
+{% if d.top %}
+<section class="plate {{ d.top.level }}" aria-label="Riskiest endpoint">
+  <div class="score">{{ d.top.score }}<small>RISK SCORE</small></div>
+  <div>
+    <p style="margin:0"><b>Riskiest endpoint · {{ d.top.level|capitalize }}</b></p>
+    <h1>{{ d.top.method }} {{ d.top.pattern }}</h1>
+    <p>{{ d.top.top_reason }}</p>
+    <a href="/p/{{ project.id }}/endpoints/{{ d.top.id }}">See why this scored {{ d.top.score }}</a>
+  </div>
+</section>
+{% else %}
+<section class="plate none"><div class="score">0<small>RISK SCORE</small></div><div><h1>No risky endpoints found</h1><p>Nothing in this capture raised a finding. Remember that only the endpoints you touched are visible.</p></div></section>
+{% endif %}
+
+<p class="facts">This capture holds <b>{{ capture.events_count }}</b> requests across <b>{{ d.endpoints|length }}</b> endpoints.
+{% if d.open_access %}<b>{{ d.open_access }}</b> of them answered without credentials.{% endif %}
+{% if d.spec %} The spec documents {{ d.spec.operations }} operations; <b>{{ d.shadow }}</b> endpoint{{ '' if d.shadow == 1 else 's' }} in the traffic {{ 'is' if d.shadow == 1 else 'are' }} missing from it.{% endif %}
+{% if d.needs_review %} <b>{{ d.needs_review }}</b> finding{{ '' if d.needs_review == 1 else 's' }} still need a look.{% endif %}</p>
+
+{% for n in d.notes %}<div class="flash ok" style="border-color:var(--info);background:#eef1f3">{{ n }}</div>{% endfor %}
+
+<h2>Open findings</h2>
+<div class="sev" style="margin-bottom:22px">
+{% for lv in ['critical','high','medium','low'] %}<a href="/p/{{ project.id }}/findings?severity={{ lv }}"><span class="lv {{ lv }}">{{ lv|capitalize }}</span><b>{{ d.sev_counts[lv] }}</b></a>{% endfor %}
+</div>
+
+<h2>Riskiest endpoints</h2>
+<div class="panel scroll"><table class="tbl">
+<thead><tr><th>Level</th><th class="num">Score</th><th>Endpoint</th><th>Main reason</th></tr></thead>
+<tbody>{% for e in d.ranking %}<tr>
+<td>{{ level(e.level) }}</td>
+<td class="num">{{ e.score }} <span class="bar-score {{ e.level }}" style="width:{{ e.score }}px"></span></td>
+<td>{{ method(e.method) }} <a class="path" href="/p/{{ project.id }}/endpoints/{{ e.id }}">{{ e.pattern }}</a></td>
+<td>{{ e.top_reason or '–' }}</td></tr>{% endfor %}</tbody></table>
+<p style="margin:10px 0 0"><a href="/p/{{ project.id }}/catalog">All {{ d.endpoints|length }} endpoints</a></p></div>
+
+<h2>Map of the API</h2>
+<div class="map">{% for g in d.groups %}
+<div class="tile {{ g.endpoints[0].level }}"><h3 class="path">{{ g.name }}</h3><ul>
+{% for e in g.endpoints %}<li><span class="dot {{ e.level }}" title="{{ e.level }}"></span><span class="mono">{{ e.method }}</span><a class="path" href="/p/{{ project.id }}/endpoints/{{ e.id }}">{{ e.pattern[g.name|length:] or '/' }}</a></li>{% endfor %}
+</ul></div>{% endfor %}</div>
+
+{% if d.history|length > 1 %}
+<h2 style="margin-top:26px">Captures over time</h2>
+<div class="panel scroll"><table class="tbl"><thead><tr><th>When</th><th>Label</th><th class="num">Endpoints</th><th class="num">Changes</th><th>Highest risk</th></tr></thead><tbody>
+{% for h in d.history|reverse %}<tr><td>{{ h.created_at|when }}</td><td>{{ h.label }}</td><td class="num">{{ h.endpoints }}</td><td class="num">{{ '–' if h.first else h.changes }}</td><td>{{ level(h.level) }} <span class="muted">{{ h.max_score }}</span></td></tr>{% endfor %}
+</tbody></table></div>
+{% endif %}
+{% endif %}
+{% endblock %}
