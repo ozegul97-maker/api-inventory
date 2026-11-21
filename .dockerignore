@@ -1,0 +1,13 @@
+venv/
+.git/
+data/
+samples/
+snapshots/
+tests/
+forwarder/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+*.jsonl
+*.har
+.env

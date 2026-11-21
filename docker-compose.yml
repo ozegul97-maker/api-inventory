@@ -1,0 +1,21 @@
+# Run:  docker compose up -d --build        Stop: docker compose down
+# Settings come from a file named .env next to this one (copy .env.example).
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${APIINV_PUBLISH_PORT:-8000}:8000"
+    volumes:
+      - apidata:/data              # accounts, projects and results live here
+    environment:
+      APIINV_SECRET: ${APIINV_SECRET:?Set APIINV_SECRET in the .env file}
+      APIINV_ALLOW_REGISTRATION: ${APIINV_ALLOW_REGISTRATION:-1}
+      APIINV_COOKIE_SECURE: ${APIINV_COOKIE_SECURE:-0}
+      APIINV_BEHIND_PROXY: ${APIINV_BEHIND_PROXY:-0}
+      APIINV_MAX_UPLOAD_MB: ${APIINV_MAX_UPLOAD_MB:-25}
+      APIINV_MAX_USERS: ${APIINV_MAX_USERS:-0}
+      APIINV_MAX_PROJECTS: ${APIINV_MAX_PROJECTS:-20}
+
+volumes:
+  apidata:

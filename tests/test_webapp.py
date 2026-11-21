@@ -229,3 +229,34 @@ def test_api_ingest_and_report(client):
     assert rep["risks"] and rep["findings"]
     assert anon.post(f"/api/projects/{pid}/captures", json=[{"x": 1}], headers={"X-API-Key": key}).status_code == 422
     assert anon.post(f"/api/projects/{pid}/captures", content=b"zzz", headers={"X-API-Key": key}).status_code == 422
+
+
+# ---------- public-hosting protections ----------
+def test_healthz_needs_no_login(tmp_path):
+    assert make_client(tmp_path).get("/healthz").json() == {"status": "ok"}
+
+
+def test_registration_limits(tmp_path):
+    c = make_client(tmp_path, allow_registration=True, max_users=2)
+    assert register(c, "first1").status_code == 303
+    c2 = TestClient(c.app, follow_redirects=False)
+    assert register(c2, "second").status_code == 303
+    c3 = TestClient(c.app, follow_redirects=False)
+    assert register(c3, "third1").status_code == 403
+
+
+def test_signup_rate_limit_per_address(tmp_path):
+    c = make_client(tmp_path, allow_registration=True)
+    for i in range(5):
+        assert register(TestClient(c.app, follow_redirects=False), f"user{i}x").status_code == 303
+    assert register(TestClient(c.app, follow_redirects=False), "user9x").status_code == 429
+
+
+def test_project_cap(tmp_path):
+    c = make_client(tmp_path, max_projects=2)
+    register(c)
+    new_project(c, "a"); new_project(c, "b")
+    t = token(c, "/")
+    r = c.post("/projects", data={"name": "c", "csrf": t})
+    assert r.headers["location"] == "/"
+    assert "up to 2 projects" in c.get("/").text

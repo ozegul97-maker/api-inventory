@@ -38,7 +38,7 @@ Only capture and analyze traffic from systems you own or are authorized to test.
 ## Run the website
 
 ```
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 python -m webapp
 ```
 
@@ -62,3 +62,16 @@ mitmdump -p 8080 -s forwarder/mitm_addon.py --set apiinv_server=http://127.0.0.1
 
 Options: `apiinv_host` (forward one host only), `apiinv_batch` (default 500), `apiinv_interval` (default 300 seconds).
 Each batch becomes one capture, so the **Changes** tab compares it with the one before.
+
+## Run with Docker
+
+1. Copy `.env.example` to `.env` and set `APIINV_SECRET` to a long random value.
+2. `docker compose up -d --build`
+3. Open http://localhost:8000 and create your account.
+
+Accounts and results are kept in a Docker volume (`apidata`), so they survive restarts and rebuilds.
+Update after changing code: `docker compose up -d --build`. Stop: `docker compose down` (add `-v` to also delete the data).
+
+For a public site behind HTTPS set `APIINV_COOKIE_SECURE=1` and `APIINV_BEHIND_PROXY=1` in `.env`.
+Public-site limits: `APIINV_MAX_UPLOAD_MB`, `APIINV_MAX_USERS`, `APIINV_MAX_PROJECTS`. Sign-ups are limited to 5 per hour
+per address and failed sign-ins to 8 per 10 minutes. `GET /healthz` is the health check for hosting platforms.

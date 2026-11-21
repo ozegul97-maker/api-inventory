@@ -42,6 +42,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="API Inventory", docs_url=None, redoc_url=None, openapi_url=None)
     app.state.settings = settings
     app.state.login_failures = {}
+    app.state.signups = {}
     conn = connect(settings.db_path)
     init_db(conn)
     conn.close()

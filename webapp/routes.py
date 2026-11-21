@@ -49,6 +49,10 @@ def require_user(request: Request, user=Depends(current_user)):
     return user
 
 
+def client_ip(request: Request) -> str:
+    return request.client.host if request.client else "?"
+
+
 def csrf_value(request: Request) -> str:
     return request.session.setdefault("csrf", new_csrf())
 
@@ -95,6 +99,12 @@ def save_upload(upload: UploadFile, request: Request, max_bytes: int) -> Path:
     return Path(name)
 
 
+@router.get("/healthz")
+def healthz(db=Depends(get_db)):
+    db.execute("SELECT 1").fetchone()
+    return {"status": "ok"}
+
+
 # ------------------------------------------------------------------ accounts
 @router.get("/login")
 def login_page(request: Request, next: str = "/", user=Depends(current_user), db=Depends(get_db)):
@@ -110,7 +120,7 @@ def login(request: Request, username: str = Form(""), password: str = Form(""), 
     global _DUMMY_HASH
     check_csrf(request, csrf)
     failures = request.app.state.login_failures
-    key = f"{request.client.host if request.client else '?'}|{username.lower()}"
+    key = f"{client_ip(request)}|{username.lower()}"
     recent = [t for t in failures.get(key, []) if time.time() - t < 600]
     failures[key] = recent
     if len(recent) >= 8:
@@ -141,8 +151,18 @@ def register_page(request: Request, db=Depends(get_db)):
 def register(request: Request, username: str = Form(""), password: str = Form(""), password2: str = Form(""),
              csrf: str = Form(""), db=Depends(get_db)):
     check_csrf(request, csrf)
-    if not (service.user_count(db) == 0 or request.app.state.settings.allow_registration):
+    settings = request.app.state.settings
+    first = service.user_count(db) == 0
+    if not (first or settings.allow_registration):
         raise HTTPException(403, "Registration is closed. Ask the administrator to create your account.")
+    if not first and settings.max_users and service.user_count(db) >= settings.max_users:
+        raise HTTPException(403, "This site has reached its limit of accounts.")
+    signups = request.app.state.signups
+    ip = client_ip(request)
+    recent = [t for t in signups.get(ip, []) if time.time() - t < 3600]
+    signups[ip] = recent
+    if len(recent) >= 5:
+        raise HTTPException(429, "Too many accounts were created from this address. Try again in an hour.")
     username = username.strip()
     error = ""
     if not USERNAME_RE.match(username):
@@ -157,6 +177,7 @@ def register(request: Request, username: str = Form(""), password: str = Form(""
         flash(request, "error", error)
         return RedirectResponse("/register", status_code=303)
     uid = service.create_user(db, username, hash_password(password), new_api_key())
+    signups[ip] = recent + [time.time()]
     request.session.clear()
     request.session["uid"] = uid
     return RedirectResponse("/", status_code=303)
@@ -190,6 +211,9 @@ def create_project(request: Request, name: str = Form(""), csrf: str = Form(""),
     check_csrf(request, csrf)
     if not name.strip():
         flash(request, "error", "Give the project a name, for example the name of the API.")
+        return RedirectResponse("/", status_code=303)
+    if len(service.list_projects(db, user["id"])) >= request.app.state.settings.max_projects:
+        flash(request, "error", f"You can have up to {request.app.state.settings.max_projects} projects. Delete one first.")
         return RedirectResponse("/", status_code=303)
     pid = service.create_project(db, user["id"], name)
     flash(request, "ok", "Project created. Upload a HAR file to see its endpoints.")

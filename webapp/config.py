@@ -13,6 +13,8 @@ class Settings:
     max_upload_mb: int = 100
     allow_registration: bool = False     # the first account can always register
     cookie_secure: bool = False          # set APIINV_COOKIE_SECURE=1 when served over HTTPS
+    max_users: int = 0                   # 0 = no limit (APIINV_MAX_USERS)
+    max_projects: int = 20               # per user (APIINV_MAX_PROJECTS)
 
     @property
     def db_path(self) -> Path:
@@ -49,4 +51,6 @@ def load_settings(data_dir=None) -> Settings:
         max_upload_mb=int(os.environ.get("APIINV_MAX_UPLOAD_MB", "100")),
         allow_registration=os.environ.get("APIINV_ALLOW_REGISTRATION") == "1",
         cookie_secure=os.environ.get("APIINV_COOKIE_SECURE") == "1",
+        max_users=int(os.environ.get("APIINV_MAX_USERS", "0")),
+        max_projects=int(os.environ.get("APIINV_MAX_PROJECTS", "20")),
     )
