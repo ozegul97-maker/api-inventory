@@ -49,7 +49,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     templates = Jinja2Templates(directory=str(BASE / "templates"))
     templates.env.filters["when"] = when
-    templates.env.globals.update(
+    # Version marker for the stylesheet/script address, so browsers fetch the new file after each update.
+    asset_version = str(int(max(f.stat().st_mtime for f in (BASE / "static").glob("*.*"))))
+    templates.env.globals.update(asset_v=asset_version,
         kind_label=lambda k: service.KIND_LABELS.get(k, k), STATUS_LABELS=service.STATUS_LABELS,
         STATUSES=service.STATUSES, LEVELS=service.LEVELS)
     app.state.templates = templates

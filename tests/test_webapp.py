@@ -49,8 +49,9 @@ def upload(c, pid, content=EVENTS, name="t.jsonl", **data):
 
 def test_requires_login(tmp_path):
     c = make_client(tmp_path)
-    r = c.get("/")
+    r = c.get("/p/1")
     assert r.status_code == 303 and r.headers["location"].startswith("/login")
+    assert c.get("/").status_code == 200          # the landing page is public
 
 
 def test_register_closed_after_first_user(client):
@@ -260,3 +261,49 @@ def test_project_cap(tmp_path):
     r = c.post("/projects", data={"name": "c", "csrf": t})
     assert r.headers["location"] == "/"
     assert "up to 2 projects" in c.get("/").text
+
+
+# ---------- landing page and demo ----------
+def test_landing_page_for_visitors(tmp_path):
+    c = make_client(tmp_path, allow_registration=True)
+    register(c)
+    v = TestClient(c.app, follow_redirects=False)
+    r = v.get("/")
+    assert r.status_code == 200 and "Try the demo" in r.text
+
+
+def test_demo_gives_visitor_a_ready_project(tmp_path):
+    c = make_client(tmp_path, allow_registration=True)
+    register(c)
+    v = TestClient(c.app, follow_redirects=False)
+    t = token(v, "/")
+    r = v.post("/demo", data={"csrf": t})
+    assert r.status_code == 303
+    page = v.get(r.headers["location"])
+    assert page.status_code == 200 and "RISK SCORE" in page.text and "_debug" in page.text
+    pid = r.headers["location"].split("/")[2]
+    spec = v.get(f"/p/{pid}/spec").text
+    assert "Shadow endpoints (1)" in spec
+    assert "New endpoint" in v.get(f"/p/{pid}/drift").text
+
+
+def test_demo_closed_when_registration_closed(tmp_path):
+    c = make_client(tmp_path)
+    register(c)
+    v = TestClient(c.app, follow_redirects=False)
+    assert v.post("/demo", data={"csrf": token(v, "/login")}).status_code == 403
+
+
+def test_old_guest_accounts_are_removed(tmp_path):
+    from webapp import service
+    from webapp.db import connect
+    c = make_client(tmp_path, allow_registration=True)
+    register(c)
+    db = connect(c.app.state.settings.db_path)
+    uid = service.create_user(db, "guest-old00000", "x", "aik_x")
+    db.execute("UPDATE users SET created_at='2020-01-01T00:00:00+00:00' WHERE id=?", (uid,))
+    db.commit()
+    service.delete_old_guests(db)
+    assert service.get_user_by_name(db, "guest-old00000") is None
+    assert service.get_user_by_name(db, "alice") is not None
+    db.close()

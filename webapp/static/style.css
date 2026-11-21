@@ -131,3 +131,23 @@ textarea{min-height:110px;font-family:ui-monospace,Consolas,monospace;font-size:
 .login{max-width:420px;margin:56px auto}
 details summary{cursor:pointer;font-weight:600}
 @media(prefers-reduced-motion:no-preference){.plate{animation:drop .35s ease-out}@keyframes drop{from{transform:translateY(-6px)}}}
+/* landing page */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center;padding:28px 0 36px}
+.hero h1{font-size:2.8rem;line-height:1.05;margin-bottom:.4em}
+.hero .lead{font-size:1.2rem;max-width:34em;margin-bottom:1.2em}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.actions form{margin:0}
+.btn.big{padding:12px 22px;font-size:1.1rem}
+.hero .hint{margin-top:12px}
+.hero-sign{background:var(--critical);color:#fff;border-radius:12px;border:6px solid #fff;outline:3px solid var(--critical);box-shadow:0 0 0 1px rgba(0,0,0,.15);padding:24px 26px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.sign-score{font:700 4.4rem/1 var(--head);text-align:center}
+.sign-score small{display:block;font:600 .85rem var(--head);letter-spacing:.04em;margin-top:4px}
+.sign-body{display:flex;flex-direction:column;gap:6px}
+.sign-body code{font-size:1.15rem;font-weight:600;word-break:break-all}
+.section-title{margin:8px 0 14px}
+.steps{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:step}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 16px 60px;position:relative;display:flex;flex-direction:column;gap:4px}
+.steps li::before{counter-increment:step;content:counter(step);position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--asphalt);color:#fff;font:700 1.1rem/32px var(--head);text-align:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cols .panel{margin:0}.cols p{margin:0}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:24px}.hero h1{font-size:2.2rem}.steps,.cols{grid-template-columns:1fr}}

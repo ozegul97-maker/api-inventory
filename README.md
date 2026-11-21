@@ -75,3 +75,9 @@ Update after changing code: `docker compose up -d --build`. Stop: `docker compos
 For a public site behind HTTPS set `APIINV_COOKIE_SECURE=1` and `APIINV_BEHIND_PROXY=1` in `.env`.
 Public-site limits: `APIINV_MAX_UPLOAD_MB`, `APIINV_MAX_USERS`, `APIINV_MAX_PROJECTS`. Sign-ups are limited to 5 per hour
 per address and failed sign-ins to 8 per 10 minutes. `GET /healthz` is the health check for hosting platforms.
+
+## Demo
+
+A visitor can click **Try the demo** on the home page. It creates a temporary account (deleted after 24 hours) with a
+ready-made project built from a recorded session against VAmPI, a deliberately vulnerable test API, plus an OpenAPI
+file that leaves out the debug endpoint on purpose. The demo needs `APIINV_ALLOW_REGISTRATION=1`.

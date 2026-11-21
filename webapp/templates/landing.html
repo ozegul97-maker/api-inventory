@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% block title %}Find the APIs you didn't know you had{% endblock %}
+{% block body %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>See every API your app really exposes</h1>
+    <p class="lead">Record an app's traffic and upload it. You get a list of its endpoints, who can call each one, what it returns, and which ones are risky. Endpoints missing from your documentation show up too.</p>
+    <div class="actions">
+      {% if demo_open %}<form method="post" action="/demo"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn big" type="submit">Try the demo</button></form>{% endif %}
+      <a class="btn alt big" href="/login">Sign in</a>
+      {% if can_register %}<a class="btn alt big" href="/register">Create an account</a>{% endif %}
+    </div>
+    {% if demo_open %}<p class="hint">The demo is a finished analysis of a test API with sample data. No sign-up needed.</p>{% endif %}
+  </div>
+  <aside class="hero-sign" aria-label="Example result">
+    <div class="sign-score">76<small>RISK SCORE</small></div>
+    <div class="sign-body">
+      <b>Example · Critical</b>
+      <code>GET /users/v1/_debug</code>
+      <span>Answers anyone without a login and returns every user's password.</span>
+    </div>
+  </aside>
+</section>
+
+<h2 class="section-title">How it works</h2>
+<ol class="steps">
+  <li><b>Record traffic</b><span>Save a HAR file from your browser's network tab, or send live traffic through a proxy.</span></li>
+  <li><b>Upload it</b><span>Add your OpenAPI or Swagger file too, if you have one.</span></li>
+  <li><b>Read the results</b><span>Endpoints are ranked by risk, with the reasons behind every score.</span></li>
+</ol>
+
+<div class="cols">
+  <div class="panel"><h3>What it finds</h3>
+    <p>Endpoints missing from your spec, endpoints that answer without a login, personal data or passwords in responses, and changes between two recordings.</p></div>
+  <div class="panel"><h3>What it keeps</h3>
+    <p>Only endpoint shapes: paths, field names and types. The raw requests and the values in them are thrown away after analysis.</p></div>
+</div>
+{% endblock %}

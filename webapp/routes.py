@@ -201,8 +201,45 @@ def regenerate_key(request: Request, csrf: str = Form(""), next: str = Form("/")
 
 # ------------------------------------------------------------------ projects
 @router.get("/")
-def projects_page(request: Request, user=Depends(require_user), db=Depends(get_db)):
+def home(request: Request, user=Depends(current_user), db=Depends(get_db)):
+    if user is None:
+        settings = request.app.state.settings
+        return render(request, "landing.html",
+                      can_register=service.user_count(db) == 0 or settings.allow_registration,
+                      demo_open=service.user_count(db) > 0 and settings.allow_registration)
     return render(request, "projects.html", user=user, projects=service.list_projects(db, user["id"]))
+
+
+@router.post("/demo")
+def start_demo(request: Request, csrf: str = Form(""), user=Depends(current_user), db=Depends(get_db)):
+    """Open a ready-made demo project. Visitors without an account get a temporary one."""
+    check_csrf(request, csrf)
+    settings = request.app.state.settings
+    if user is None:
+        if not settings.allow_registration:
+            raise HTTPException(403, "The demo is not available on this site.")
+        service.delete_old_guests(db)
+        if settings.max_users and service.user_count(db) >= settings.max_users:
+            raise HTTPException(403, "This site has reached its limit of accounts.")
+        signups = request.app.state.signups
+        ip = client_ip(request)
+        recent = [t for t in signups.get(ip, []) if time.time() - t < 3600]
+        if len(recent) >= 5:
+            raise HTTPException(429, "Too many demos were started from this address. Try again in an hour.")
+        signups[ip] = recent + [time.time()]
+        uid = service.create_user(db, service.GUEST_PREFIX + new_csrf()[:8].lower(),
+                                  hash_password(new_csrf()), new_api_key())
+        request.session.clear()
+        request.session["uid"] = uid
+        flash(request, "ok", "This is a demo with sample data. Your temporary account is deleted after a day. "
+                             "Create an account to keep your own work.")
+    else:
+        if len(service.list_projects(db, user["id"])) >= settings.max_projects:
+            flash(request, "error", f"You can have up to {settings.max_projects} projects. Delete one first.")
+            return RedirectResponse("/", status_code=303)
+        uid = user["id"]
+    pid = service.create_demo_project(db, uid)
+    return RedirectResponse(f"/p/{pid}", status_code=303)
 
 
 @router.post("/projects")

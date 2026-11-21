@@ -10,7 +10,7 @@
 <div class="field"><label for="ho">Only this host (optional)</label><input id="ho" type="text" name="host" placeholder="localhost:5000"><div class="hint">Leave empty to keep every host.</div></div></div>
 <div class="field"><label class="check"><input type="checkbox" name="keep_all" value="1"> Keep static files too (skip the API filter)</label></div>
 <button class="btn" type="submit">Upload and analyse</button></form>
-<p class="hint">The raw requests are discarded after analysis. Only endpoint shapes and results are stored.</p></div>
+<p class="hint">The raw requests are discarded after analysis. Only endpoint shapes and results are stored. Even so, a HAR file can contain passwords and tokens: upload only traffic from test systems or data you are allowed to share.</p></div>
 <div class="panel"><h2>Send traffic automatically</h2>
 <p>A proxy or script can post captured events to this project with your API key.</p>
 <pre class="mono scroll" style="background:#f3f5f6;padding:10px;border-radius:6px">curl -X POST {{ base_url }}/api/projects/{{ project.id }}/captures \

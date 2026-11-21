@@ -1,0 +1,121 @@
+[
+ {
+  "timestamp": "2026-11-06T10:00:00Z",
+  "method": "GET",
+  "url": "http://localhost:5000/books/v1",
+  "status_code": 200,
+  "request_headers": {},
+  "request_body": "",
+  "response_headers": {
+   "content-type": "application/json"
+  },
+  "response_body": "{\"Books\":[{\"book_title\":\"b1\",\"user\":\"name1\"}]}"
+ },
+ {
+  "timestamp": "2026-11-06T10:00:01Z",
+  "method": "POST",
+  "url": "http://localhost:5000/users/v1/login",
+  "status_code": 200,
+  "request_headers": {
+   "content-type": "application/json"
+  },
+  "request_body": "{\"username\":\"name1\",\"password\":\"pass1\"}",
+  "response_headers": {
+   "content-type": "application/json"
+  },
+  "response_body": "{\"status\":\"success\",\"auth_token\":\"x.y.z\"}"
+ },
+ {
+  "timestamp": "2026-11-06T10:00:02Z",
+  "method": "POST",
+  "url": "http://localhost:5000/users/v1/login",
+  "status_code": 400,
+  "request_headers": {
+   "content-type": "application/json"
+  },
+  "request_body": "{\"username\":\"zzz\",\"password\":\"p\"}",
+  "response_headers": {
+   "content-type": "application/json"
+  },
+  "response_body": "{\"status\":\"fail\"}"
+ },
+ {
+  "timestamp": "2026-11-06T10:00:03Z",
+  "method": "GET",
+  "url": "http://localhost:5000/users/v1",
+  "status_code": 200,
+  "request_headers": {},
+  "request_body": "",
+  "response_headers": {
+   "content-type": "application/json"
+  },
+  "response_body": "{\"users\":[{\"username\":\"name1\",\"email\":\"a@b.com\"}]}"
+ },
+ {
+  "timestamp": "2026-11-06T10:00:04Z",
+  "method": "GET",
+  "url": "http://localhost:5000/users/v1/_debug",
+  "status_code": 200,
+  "request_headers": {},
+  "request_body": "",
+  "response_headers": {
+   "content-type": "application/json"
+  },
+  "response_body": "{\"users\":[{\"username\":\"name1\",\"password\":\"pass1\",\"admin\":false}]}"
+ },
+ {
+  "timestamp": "2026-11-06T10:00:05Z",
+  "method": "GET",
+  "url": "http://localhost:5000/users/v1/name1",
+  "status_code": 200,
+  "request_headers": {
+   "authorization": "Bearer abc.def.ghi",
+   "content-type": "application/json"
+  },
+  "request_body": "",
+  "response_headers": {
+   "content-type": "application/json"
+  },
+  "response_body": "{\"username\":\"name1\",\"email\":\"a@b.com\"}"
+ },
+ {
+  "timestamp": "2026-11-06T10:00:06Z",
+  "method": "GET",
+  "url": "http://localhost:5000/users/v1/name2",
+  "status_code": 200,
+  "request_headers": {
+   "authorization": "Bearer abc.def.ghi",
+   "content-type": "application/json"
+  },
+  "request_body": "",
+  "response_headers": {
+   "content-type": "application/json"
+  },
+  "response_body": "{\"username\":\"name2\",\"email\":\"c@d.com\",\"admin\":false}"
+ },
+ {
+  "timestamp": "2026-11-06T10:00:07Z",
+  "method": "PUT",
+  "url": "http://localhost:5000/users/v1/name1/email",
+  "status_code": 204,
+  "request_headers": {
+   "authorization": "Bearer abc.def.ghi",
+   "content-type": "application/json"
+  },
+  "request_body": "{\"email\":\"n@x.com\"}",
+  "response_headers": {},
+  "response_body": ""
+ },
+ {
+  "timestamp": "2026-11-06T10:00:08Z",
+  "method": "GET",
+  "url": "http://localhost:5000/me",
+  "status_code": 401,
+  "request_headers": {},
+  "request_body": "",
+  "response_headers": {
+   "content-type": "application/json"
+  },
+  "response_body": "{\"msg\":\"Missing token\"}"
+ }
+]

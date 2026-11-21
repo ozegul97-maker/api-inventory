@@ -10,6 +10,7 @@ from collections import Counter, defaultdict
 from dataclasses import asdict
 from datetime import datetime, timezone
 from fnmatch import fnmatch
+from pathlib import Path
 
 from engine import run_scan
 from inventory.models import Endpoint
@@ -459,3 +460,35 @@ def openapi_for(db, capture, host: str = "") -> dict:
     rows = db.execute("SELECT data FROM endpoints WHERE capture_id=? AND host=?", (capture["id"], host)).fetchall()
     eps = [Endpoint(**json.loads(r["data"])) for r in rows]
     return endpoints_to_openapi(eps, title=f"API observed on {host}" if host else "Observed API", host=host)
+
+
+# ---------------------------------------------------------------- demo
+DEMO_DIR = Path(__file__).parent / "demo"
+GUEST_PREFIX = "guest-"
+
+
+def delete_old_guests(db, hours: int = 24) -> None:
+    """Visitors who tried the demo get a temporary account that is removed after a day."""
+    from datetime import timedelta
+    cutoff = (datetime.now(timezone.utc) - timedelta(hours=hours)).isoformat(timespec="seconds")
+    db.execute("DELETE FROM users WHERE username LIKE ? AND created_at < ?", (GUEST_PREFIX + "%", cutoff))
+    db.commit()
+
+
+def create_demo_project(db, owner_id: int) -> int:
+    """A ready-made project from a bundled capture of the deliberately vulnerable VAmPI test API.
+
+    Two captures are stored so the Changes tab has something to show: the first one lacks the
+    debug and update calls, the second has everything. The spec leaves out the debug endpoint on purpose.
+    """
+    from collector.models import RawEvent
+    events = [RawEvent(source="demo", **e) for e in json.loads((DEMO_DIR / "vampi_events.json").read_text("utf-8"))]
+    spec = json.loads((DEMO_DIR / "vampi_spec.json").read_text("utf-8"))
+    pid = create_project(db, owner_id, "Demo: VAmPI test API")
+    save_spec(db, pid, "vampi_spec.json", spec)
+    project = db.execute("SELECT * FROM projects WHERE id=?", (pid,)).fetchone()
+    first = [e for e in events if "_debug" not in e.url and e.method != "PUT"]
+    process_capture(db, project, first, "Baseline", "demo")
+    project = db.execute("SELECT * FROM projects WHERE id=?", (pid,)).fetchone()
+    process_capture(db, project, events, "After release", "demo")
+    return pid
