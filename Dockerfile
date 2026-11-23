@@ -23,7 +23,6 @@ COPY engine engine
 COPY webapp webapp
 
 USER app
-VOLUME /data
 EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s \
