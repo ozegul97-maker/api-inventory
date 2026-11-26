@@ -307,3 +307,46 @@ def test_old_guest_accounts_are_removed(tmp_path):
     assert service.get_user_by_name(db, "guest-old00000") is None
     assert service.get_user_by_name(db, "alice") is not None
     db.close()
+
+
+def test_oversized_spec_gives_friendly_message(tmp_path):
+    c = make_client(tmp_path, max_spec_mb=1)
+    register(c)
+    pid = new_project(c)
+    t = token(c, f"/p/{pid}/spec")
+    r = c.post(f"/p/{pid}/spec", data={"csrf": t}, files={"file": ("big.json", b" " * (2 * 1024 * 1024))})
+    assert r.status_code == 303
+    assert "larger than 1 MB" in c.get(f"/p/{pid}/spec").text
+
+
+def test_spec_between_old_and_new_limit_is_accepted(tmp_path):
+    c = make_client(tmp_path)
+    register(c)
+    pid = new_project(c)
+    spec = json.loads(SPEC)
+    spec["info"]["description"] = "x" * (6 * 1024 * 1024)
+    t = token(c, f"/p/{pid}/spec")
+    c.post(f"/p/{pid}/spec", data={"csrf": t}, files={"file": ("big.json", json.dumps(spec).encode())})
+    assert "Spec saved" in c.get(f"/p/{pid}/spec").text
+
+
+# ---------- Chrome extension download ----------
+def test_extension_zip_is_public_and_complete(tmp_path):
+    import io
+    import zipfile
+    c = make_client(tmp_path)
+    r = c.get("/extension.zip")
+    assert r.status_code == 200 and r.headers["content-type"] == "application/zip"
+    z = zipfile.ZipFile(io.BytesIO(r.content))
+    names = set(z.namelist())
+    for f in ("manifest.json", "background.js", "popup.html", "popup.js", "lib.js", "icon128.png"):
+        assert f"api-inventory-extension/{f}" in names
+    manifest = json.loads(z.read("api-inventory-extension/manifest.json"))
+    assert manifest["manifest_version"] == 3 and "debugger" in manifest["permissions"]
+
+
+def test_captures_page_shows_extension_setup_values(client):
+    pid = new_project(client)
+    html = client.get(f"/p/{pid}/captures").text
+    assert "/extension.zip" in html and 'id="x-key"' in html
+    assert f'id="x-project" type="text" readonly value="{pid}"' in html

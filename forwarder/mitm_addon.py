@@ -4,8 +4,15 @@
         --set apiinv_project=1 --set apiinv_key=aik_xxx
 
 (use mitmdump instead of mitmproxy for no screen).
-Optional: --set apiinv_host=localhost:5000 to forward one host only,
+Optional: --set apiinv_host=localhost:5000 to forward one host only (several: comma separated),
           --set apiinv_batch=500  --set apiinv_interval=300
+          --set apiinv_sample=0.1          send 10% of requests (busy sites)
+          --set apiinv_exclude=/health*,/admin/*   never send these paths
+          --set apiinv_redact=false        keep raw tokens/bodies (your own test traffic only)
+          --set apiinv_responses=false     do not send response bodies
+
+In front of a website (every visitor passes through it):
+    mitmdump --mode reverse:http://localhost:5000 -p 8080 -s forwarder/mitm_addon.py ...
 """
 from __future__ import annotations
 
@@ -16,7 +23,7 @@ from pathlib import Path
 # mitmproxy loads this file by path, so make the project folder importable.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from forwarder.core import Forwarder, flow_to_event
+from forwarder.core import Forwarder, Policy, flow_to_event
 
 log = logging.getLogger("forwarder")
 
@@ -24,13 +31,19 @@ log = logging.getLogger("forwarder")
 class ApiInventoryForwarder:
     def __init__(self):
         self.fwd: Forwarder | None = None
-        self.host = ""
+        self.policy = Policy()
+        self.redact = True
+        self.responses = True
 
     def load(self, loader):
         loader.add_option("apiinv_server", str, "http://127.0.0.1:8000", "Website address")
         loader.add_option("apiinv_project", int, 0, "Project id (the number in /p/<id>)")
         loader.add_option("apiinv_key", str, "", "Your API key (Captures tab)")
         loader.add_option("apiinv_host", str, "", "Only forward this host, e.g. localhost:5000")
+        loader.add_option("apiinv_sample", float, 1.0, "Share of requests to send, 0 to 1")
+        loader.add_option("apiinv_exclude", str, "", "Comma separated path patterns never sent")
+        loader.add_option("apiinv_redact", bool, True, "Remove tokens, cookies and body values")
+        loader.add_option("apiinv_responses", bool, True, "Send response bodies")
         loader.add_option("apiinv_batch", int, 500, "Send after this many events")
         loader.add_option("apiinv_interval", int, 300, "Or after this many seconds")
 
@@ -41,7 +54,8 @@ class ApiInventoryForwarder:
             return
         if self.fwd:
             self.fwd.close()
-        self.host = o.apiinv_host.lower()
+        self.policy = Policy(o.apiinv_sample, o.apiinv_exclude.split(","), o.apiinv_host.split(","))
+        self.redact, self.responses = o.apiinv_redact, o.apiinv_responses
         self.fwd = Forwarder(o.apiinv_server, o.apiinv_project, o.apiinv_key, "Live capture",
                              o.apiinv_batch, o.apiinv_interval)
         log.warning("API Inventory forwarder ready: %s", self.fwd.url)
@@ -49,14 +63,15 @@ class ApiInventoryForwarder:
     def response(self, flow):
         if not self.fwd or not flow.response:
             return
-        if self.host and flow.request.host_header.lower() != self.host and \
-                f"{flow.request.host}:{flow.request.port}".lower() != self.host:
+        req = flow.request
+        names = {req.host_header.lower(), f"{req.host}:{req.port}".lower(), req.host.lower()}
+        if not self.policy.allows(names, req.path.split("?")[0]):
             return
         self.fwd.add(flow_to_event(
             flow.request.method, flow.request.pretty_url, flow.response.status_code,
             dict(flow.request.headers.items()), flow.request.get_text(strict=False),
             dict(flow.response.headers.items()), flow.response.get_text(strict=False),
-            timestamp=""))
+            timestamp="", redact=self.redact, keep_response_body=self.responses))
 
     def done(self):
         if self.fwd:

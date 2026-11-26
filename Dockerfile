@@ -20,6 +20,7 @@ COPY analyzers analyzers
 COPY drift drift
 COPY risk risk
 COPY engine engine
+COPY forwarder forwarder
 COPY webapp webapp
 
 USER app

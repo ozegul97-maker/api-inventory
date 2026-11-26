@@ -5,8 +5,10 @@ A "post" function is injected; the default uses urllib from the standard library
 """
 from __future__ import annotations
 
+import fnmatch
 import json
 import logging
+import random
 import threading
 import time
 import urllib.error
@@ -14,24 +16,48 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
+from .redact import redact_event
+
 log = logging.getLogger("forwarder")
 MAX_BODY = 1_000_000
 MAX_BUFFER = 5000
 SKIP_TYPES = ("image/", "font/", "text/css", "javascript", "text/html", "video/", "audio/")
 
 
-def flow_to_event(method, url, status, req_headers, req_body, resp_headers, resp_body, timestamp="") -> dict | None:
-    """Build an ingest event, or None when it is clearly not API traffic."""
+def flow_to_event(method, url, status, req_headers, req_body, resp_headers, resp_body, timestamp="",
+                  redact=True, keep_response_body=True) -> dict | None:
+    """Build an ingest event, or None when it is clearly not API traffic.
+
+    Secrets are removed by default (see redact.py). Pass redact=False only for your own test traffic."""
     ctype = {k.lower(): v for k, v in resp_headers.items()}.get("content-type", "").lower()
     if any(t in ctype for t in SKIP_TYPES):
         return None
-    return {
+    event = {
         "timestamp": timestamp or datetime.now(timezone.utc).isoformat(timespec="seconds"), "method": method.upper(), "url": url, "status_code": int(status),
         "request_headers": {k.lower(): v for k, v in req_headers.items()},
         "request_body": (req_body or "")[:MAX_BODY],
         "response_headers": {k.lower(): v for k, v in resp_headers.items()},
-        "response_body": (resp_body or "")[:MAX_BODY],
+        "response_body": (resp_body or "")[:MAX_BODY] if keep_response_body else "",
     }
+    return redact_event(event) if redact else event
+
+
+class Policy:
+    """Which requests to send: sampling and path/host rules, so busy sites are not flooded."""
+
+    def __init__(self, sample: float = 1.0, exclude=(), hosts=(), rng=random.random):
+        self.sample = max(0.0, min(1.0, float(sample)))
+        self.exclude = [p.strip() for p in exclude if p.strip()]
+        self.hosts = [h.strip().lower() for h in hosts if h.strip()]
+        self._rng = rng
+
+    def allows(self, names, path: str) -> bool:
+        """`names`: the spellings of the request's host, e.g. {"shop.com", "shop.com:443"}."""
+        if self.hosts and not {n.lower() for n in names} & set(self.hosts):
+            return False
+        if any(fnmatch.fnmatch(path, p) for p in self.exclude):
+            return False
+        return self.sample >= 1.0 or self._rng() < self.sample
 
 
 def http_post(url: str, key: str, payload: dict, timeout: float = 30.0) -> None:

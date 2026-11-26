@@ -11,6 +11,40 @@
 <div class="field"><label class="check"><input type="checkbox" name="keep_all" value="1"> Keep static files too (skip the API filter)</label></div>
 <button class="btn" type="submit">Upload and analyse</button></form>
 <p class="hint">The raw requests are discarded after analysis. Only endpoint shapes and results are stored. Even so, a HAR file can contain passwords and tokens: upload only traffic from test systems or data you are allowed to share.</p></div>
+<div class="panel"><h2>Check all your visitors' requests (for site owners)</h2>
+<p>Run this on the server of a website you own. It copies every API request your real visitors make, <b>removes passwords, tokens, cookies and all values in request bodies</b> before anything leaves your server, and sends the rest here for the security checks. Your site keeps working even if this website is down.</p>
+<p><a href="/forwarder.zip">Download the capture kit</a> and unzip it next to your app. Then pick one:</p>
+<h3 style="margin:14px 0 4px">A. Any language: put the proxy in front of your app</h3>
+<p class="hint" style="margin-top:0">Needs <code>pip install mitmproxy</code>. Visitors connect to port 8080; the proxy passes everything to your app on port 5000. Point your domain or load balancer at the proxy.</p>
+<pre class="mono scroll" style="background:#f3f5f6;padding:10px;border-radius:6px">mitmdump --mode reverse:http://localhost:5000 -p 8080 -s forwarder/mitm_addon.py \
+  --set apiinv_server={{ base_url }} --set apiinv_project={{ project.id }} --set apiinv_key={{ api_key }} \
+  --set apiinv_sample=0.2 --set "apiinv_exclude=/health*,/admin/*"</pre>
+<h3 style="margin:14px 0 4px">B. Python app (FastAPI, Flask, Django): two lines</h3>
+<pre class="mono scroll" style="background:#f3f5f6;padding:10px;border-radius:6px"># FastAPI / Starlette
+from forwarder.middleware import CaptureMiddleware
+app.add_middleware(CaptureMiddleware, server="{{ base_url }}", project_id={{ project.id }},
+                   api_key="{{ api_key }}", sample=0.2, exclude=["/health*"])
+
+# Flask / Django (any WSGI app)
+from forwarder.middleware import WSGICaptureMiddleware
+app.wsgi_app = WSGICaptureMiddleware(app.wsgi_app, server="{{ base_url }}", project_id={{ project.id }},
+                                     api_key="{{ api_key }}", sample=0.2)</pre>
+<p class="hint"><b>sample</b> is the share of requests sent (0.2 = 20%). Requests are sent in batches of 500 or every 5 minutes, and each batch shows up in the history below as one capture. Keep the API key out of public code: read it from an environment variable. Response bodies are sent so personal-data leaks can be found, then discarded here; add <code>responses=False</code> (or <code>--set apiinv_responses=false</code>) to skip them.</p></div>
+<div class="panel"><h2>Check a live website with the Chrome extension</h2>
+<p>For a site you own or have permission to test. The extension reads the traffic of one tab, keeps only the domains you choose, removes passwords and tokens, and sends the rest here for the security checks.</p>
+<ol>
+<li><a href="/extension.zip">Download the extension</a> and unzip it.</li>
+<li>In Chrome open <code>chrome://extensions</code>, switch on <b>Developer mode</b>, click <b>Load unpacked</b> and choose the unzipped folder.</li>
+<li>Open your website in a tab, click the extension's icon, and paste these three values:
+<div class="grid2" style="margin:8px 0 0">
+<div class="field"><label for="x-server">Website address</label><input id="x-server" type="text" readonly value="{{ base_url }}" onclick="this.select()"></div>
+<div class="field"><label for="x-project">Project number</label><input id="x-project" type="text" readonly value="{{ project.id }}" onclick="this.select()"></div>
+</div>
+<div class="field"><label for="x-key">API key</label><input id="x-key" type="text" readonly value="{{ api_key }}" onclick="this.select()"></div></li>
+<li>Tick the confirmation box and press <b>Start capture</b>. Use the site as a normal visitor would.</li>
+<li>Results appear in this project after each batch (every 200 requests or 2 minutes). Press <b>Send what was captured now</b> or <b>Stop</b> to send right away.</li>
+</ol>
+<p class="hint">Chrome shows a bar saying the extension is debugging the browser. That is how it reads the traffic. Only the tab you start it on is captured.</p></div>
 <div class="panel"><h2>Send traffic automatically</h2>
 <p>A proxy or script can post captured events to this project with your API key.</p>
 <pre class="mono scroll" style="background:#f3f5f6;padding:10px;border-radius:6px">curl -X POST {{ base_url }}/api/projects/{{ project.id }}/captures \

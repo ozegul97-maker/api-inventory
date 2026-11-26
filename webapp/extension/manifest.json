@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "API Inventory Capture",
+  "version": "1.0.0",
+  "description": "Sends the API traffic of one site, from the tab you choose, to your API Inventory project for security checks. Secrets are removed first.",
+  "permissions": ["debugger", "storage", "alarms", "activeTab"],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_popup": "popup.html", "default_title": "API Inventory Capture" },
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" }
+}

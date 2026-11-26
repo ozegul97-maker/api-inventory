@@ -15,6 +15,7 @@ class Settings:
     cookie_secure: bool = False          # set APIINV_COOKIE_SECURE=1 when served over HTTPS
     max_users: int = 0                   # 0 = no limit (APIINV_MAX_USERS)
     max_projects: int = 20               # per user (APIINV_MAX_PROJECTS)
+    max_spec_mb: int = 10                # API spec file size limit (APIINV_MAX_SPEC_MB)
 
     @property
     def db_path(self) -> Path:
@@ -53,4 +54,5 @@ def load_settings(data_dir=None) -> Settings:
         cookie_secure=os.environ.get("APIINV_COOKIE_SECURE") == "1",
         max_users=int(os.environ.get("APIINV_MAX_USERS", "0")),
         max_projects=int(os.environ.get("APIINV_MAX_PROJECTS", "20")),
+        max_spec_mb=int(os.environ.get("APIINV_MAX_SPEC_MB", "10")),
     )

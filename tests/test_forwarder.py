@@ -16,7 +16,7 @@ def ev(url="http://h/users/1", status=200, body='{"id":1}'):
 
 def test_event_shape_and_header_lowercase():
     e = ev()
-    assert e["method"] == "GET" and e["request_headers"] == {"authorization": "Bearer x"}
+    assert e["method"] == "GET" and e["request_headers"] == {"authorization": "Bearer [redacted]"}
     assert e["timestamp"]
 
 
@@ -73,3 +73,122 @@ def test_end_to_end_into_website(tmp_path):
     f.add(ev("http://h/users/1")); f.add(ev("http://h/users/2")); f.add(ev("http://h/books"))
     assert f.flush()
     assert "/users/{id}" in web.get(f"/p/{pid}/catalog").text
+
+
+# ---- redaction, sampling, middleware -------------------------------------------------
+
+def test_redaction_removes_secrets():
+    e = flow_to_event("POST", "http://u:pw@h/x?token=abc&page=2", 200,
+                      {"Authorization": "Bearer eyJsecret", "Cookie": "sid=123; theme=dark", "X-Api-Key": "k",
+                       "Content-Type": "application/json"},
+                      '{"email":"a@b.c","age":30,"tags":["x"]}',
+                      {"Content-Type": "application/json", "Set-Cookie": "sid=999; Path=/"}, '{"id":1}')
+    text = json.dumps(e)
+    for secret in ("eyJsecret", "123", "pw@", "abc", "a@b.c", "999"):
+        assert secret not in text
+    assert e["request_headers"]["cookie"] == "sid=[redacted]; theme=[redacted]"
+    assert e["url"] == "http://h/x?token=REDACTED&page=2"
+    assert json.loads(e["request_body"]) == {"email": "x", "age": 0, "tags": ["x"]}
+
+
+def test_form_and_non_json_bodies():
+    from forwarder.redact import redact_request_body
+    assert redact_request_body("a=1&b=secret", "application/x-www-form-urlencoded") == "a=x&b=x"
+    assert redact_request_body("not json", "text/plain") == ""
+
+
+def test_redact_false_keeps_raw():
+    e = flow_to_event("GET", "http://h/a", 200, {"Authorization": "Bearer t"}, "", JSON, "{}", redact=False)
+    assert e["request_headers"]["authorization"] == "Bearer t"
+
+
+def test_policy_sampling_and_excludes():
+    from forwarder import Policy
+    assert not Policy(exclude=["/health*"]).allows({"h"}, "/healthz")
+    assert Policy(exclude=["/health*"]).allows({"h"}, "/users")
+    assert not Policy(sample=0.0).allows({"h"}, "/x")
+    assert Policy(sample=0.5, rng=lambda: 0.4).allows({"h"}, "/x")
+    assert not Policy(sample=0.5, rng=lambda: 0.6).allows({"h"}, "/x")
+    assert not Policy(hosts=["shop.com"]).allows({"other.com"}, "/x")
+    assert Policy(hosts=["shop.com"]).allows({"shop.com", "shop.com:443"}, "/x")
+
+
+def _collect():
+    sent = []
+    return sent, Forwarder("http://s", 1, "k", batch_size=1000, post=lambda u, k, p: sent.append(p), start_timer=False)
+
+
+def test_asgi_middleware_captures_and_redacts():
+    from fastapi import FastAPI, Request
+    from forwarder.middleware import CaptureMiddleware
+    sent, fwd = _collect()
+    app = FastAPI()
+
+    @app.post("/api/users")
+    async def create(request: Request):
+        return {"id": 7, "got": (await request.json())["email"]}
+
+    @app.get("/health")
+    def health():
+        return {"ok": 1}
+
+    app.add_middleware(CaptureMiddleware, forwarder=fwd, exclude=["/health"])
+    c = TestClient(app)
+    r = c.post("/api/users?token=zzz", json={"email": "a@b.c"}, headers={"Authorization": "Bearer abc"})
+    assert r.json() == {"id": 7, "got": "a@b.c"}          # app still works
+    c.get("/health")
+    fwd.flush()
+    events = sent[0]["events"]
+    assert len(events) == 1
+    e = events[0]
+    assert e["method"] == "POST" and e["status_code"] == 200 and e["url"].endswith("/api/users?token=REDACTED")
+    assert e["request_headers"]["authorization"] == "Bearer [redacted]"
+    assert json.loads(e["request_body"]) == {"email": "x"} and json.loads(e["response_body"])["id"] == 7
+
+
+def test_wsgi_middleware_captures_flask():
+    from flask import Flask, jsonify, request
+    from forwarder.middleware import WSGICaptureMiddleware
+    sent, fwd = _collect()
+    app = Flask(__name__)
+
+    @app.post("/api/items")
+    def items():
+        return jsonify(id=1, name=request.get_json()["name"]), 201
+
+    app.wsgi_app = WSGICaptureMiddleware(app.wsgi_app, forwarder=fwd)
+    client = app.test_client()
+    client.set_cookie("sid", "s3cret")
+    r = client.post("/api/items", json={"name": "pen"})
+    assert r.status_code == 201 and r.get_json()["name"] == "pen"
+    fwd.flush()
+    e = sent[0]["events"][0]
+    assert e["status_code"] == 201 and e["request_headers"]["cookie"] == "sid=[redacted]"
+    assert json.loads(e["request_body"]) == {"name": "x"} and "s3cret" not in json.dumps(e)
+
+
+def test_middleware_survives_forwarder_errors():
+    from fastapi import FastAPI
+    from forwarder.middleware import CaptureMiddleware
+
+    class Boom:
+        def add(self, e):
+            raise RuntimeError("down")
+    app = FastAPI()
+
+    @app.get("/a")
+    def a():
+        return {"ok": 1}
+    app.add_middleware(CaptureMiddleware, forwarder=Boom())
+    assert TestClient(app).get("/a").json() == {"ok": 1}
+
+
+def test_forwarder_zip_and_captures_panel(tmp_path):
+    import io
+    import zipfile
+    app = create_app(Settings(data_dir=tmp_path, secret_key="test-secret"))
+    c = TestClient(app)
+    r = c.get("/forwarder.zip")
+    names = zipfile.ZipFile(io.BytesIO(r.content)).namelist()
+    assert r.status_code == 200 and "forwarder/middleware.py" in names and "forwarder/mitm_addon.py" in names
+    assert not any("pycache" in n for n in names)

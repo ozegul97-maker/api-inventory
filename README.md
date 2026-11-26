@@ -81,3 +81,35 @@ per address and failed sign-ins to 8 per 10 minutes. `GET /healthz` is the healt
 A visitor can click **Try the demo** on the home page. It creates a temporary account (deleted after 24 hours) with a
 ready-made project built from a recorded session against VAmPI, a deliberately vulnerable test API, plus an OpenAPI
 file that leaves out the debug endpoint on purpose. The demo needs `APIINV_ALLOW_REGISTRATION=1`.
+
+## Check a whole website's visitors (server-side capture)
+
+For a site owner who wants every real visitor request checked. Download the kit from the project's Captures page
+(`/forwarder.zip`), or use the `forwarder/` folder. Secrets are removed on the owner's server before sending:
+Authorization and API-key headers, cookie values, secret-looking query values, `user:pass@` in URLs and every
+value in request bodies (only field names and types are kept).
+
+* Any language, reverse proxy in front of the app:
+  `mitmdump --mode reverse:http://localhost:5000 -p 8080 -s forwarder/mitm_addon.py --set apiinv_server=https://YOUR-SITE --set apiinv_project=1 --set apiinv_key=aik_xxx --set apiinv_sample=0.2 --set "apiinv_exclude=/health*"`
+* Python: `app.add_middleware(CaptureMiddleware, server=..., project_id=..., api_key=...)` (FastAPI/Starlette) or
+  `app.wsgi_app = WSGICaptureMiddleware(app.wsgi_app, ...)` (Flask/Django).
+* Options: `sample` (0 to 1), `exclude` (path patterns), `redact`, `responses` (send response bodies or not).
+
+Notes: each batch (500 requests or 5 minutes) becomes one capture and drift compares it with the previous one, so use
+sampling and large batches on busy sites. Response bodies are sent so personal-data leaks can be found, then discarded.
+For production traffic of a company, run your own copy of this website instead of a shared one.
+
+## Chrome extension (live capture without a proxy)
+
+The extension in `webapp/extension` is also available from the website's **Captures** page (Download the extension).
+It attaches to the tab you start it on, keeps only requests to the domains you type, removes secrets, and sends batches to
+the website's ingest API.
+
+- Install: unzip, open `chrome://extensions`, switch on Developer mode, **Load unpacked**, choose the folder.
+- Removed before sending: the values of `Authorization`, cookies, API-key headers and secret-looking URL parameters
+  (the *kind* of credential is kept, e.g. `Bearer [redacted]`), and every value in request bodies (names and types stay).
+  Response bodies are sent, because the checks for personal data in responses need them. The website discards them after analysis.
+- Batches are sent every 200 requests or 2 minutes, and when you press **Send now** or **Stop**. Each batch is one capture.
+- Tests: `tests/test_extension.py` (needs Node.js) covers the domain filter and the secret removal.
+- Limits: it reads traffic from Chrome only (not mobile apps), Chrome shows a "debugging this browser" bar while it runs,
+  and one tab is captured at a time.

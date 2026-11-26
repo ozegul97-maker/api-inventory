@@ -24,7 +24,6 @@ from .security import (MIN_PASSWORD, csrf_ok, hash_password, new_api_key, new_cs
 log = logging.getLogger("apiinventory")
 router = APIRouter()
 USERNAME_RE = re.compile(r"^[A-Za-z0-9_.-]{3,32}$")
-MAX_SPEC_BYTES = 5 * 1024 * 1024
 MAX_EVENTS = 200_000
 MAX_BODY = 1_000_000
 _DUMMY_HASH = None
@@ -354,7 +353,15 @@ def upload_spec(request: Request, pid: int, file: UploadFile = File(...), csrf: 
                 user=Depends(require_user), db=Depends(get_db)):
     check_csrf(request, csrf)
     project = project_or_404(db, user, pid)
-    path = save_upload(file, request, MAX_SPEC_BYTES)
+    limit_mb = request.app.state.settings.max_spec_mb
+    try:
+        path = save_upload(file, request, limit_mb * 1024 * 1024)
+    except HTTPException as e:
+        if e.status_code != 413:
+            raise
+        flash(request, "error", f"That spec is larger than {limit_mb} MB. Remove unused parts such as examples "
+                                "and descriptions, or ask the site owner to raise the limit.")
+        return RedirectResponse(f"/p/{pid}/spec", status_code=303)
     try:
         doc = load_spec(path)
         operations = parse_spec(doc)
@@ -460,6 +467,36 @@ def upload_capture(request: Request, pid: int, file: UploadFile = File(...), lab
     flash(request, "ok", f"Capture processed: {len(events)} API requests out of {total}.{extra} "
                          "The raw requests were not kept, only the results.")
     return RedirectResponse(f"/p/{pid}", status_code=303)
+
+
+@router.get("/extension.zip")
+def extension_zip():
+    """The Chrome extension, zipped on the fly. It contains no secrets, so it needs no login."""
+    import io
+    import zipfile
+    root = Path(__file__).parent / "extension"
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(root.iterdir()):
+            if f.is_file():
+                z.write(f, f"api-inventory-extension/{f.name}")
+    return Response(buf.getvalue(), media_type="application/zip",
+                    headers={"Content-Disposition": 'attachment; filename="api-inventory-extension.zip"'})
+
+
+@router.get("/forwarder.zip")
+def forwarder_zip():
+    """The server-side capture kit (proxy add-on and Python middleware). It contains no secrets."""
+    import io
+    import zipfile
+    root = Path(__file__).parent.parent / "forwarder"
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(root.iterdir()):
+            if f.is_file() and f.suffix in (".py", ".md"):
+                z.write(f, f"forwarder/{f.name}")
+    return Response(buf.getvalue(), media_type="application/zip",
+                    headers={"Content-Disposition": 'attachment; filename="api-inventory-forwarder.zip"'})
 
 
 @router.post("/p/{pid}/captures/{cid}/delete")
