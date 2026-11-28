@@ -1,4 +1,10 @@
-# API Inventory - Module 1: Traffic Collector
+# Passive API Inventory and Drift Detector
+
+Builds an inventory of a web application's APIs from its real traffic, checks it for security problems, compares it with an
+OpenAPI spec, and reports changes between captures. The sections below cover each part: the collector, the website,
+live capture (proxy, Chrome extension, server-side kit) and Docker.
+
+## Collector (HAR to events)
 
 Turns browser HAR recordings into a standard `.jsonl` file of events
 (one JSON object per line) that later modules read.
@@ -90,7 +96,8 @@ Authorization and API-key headers, cookie values, secret-looking query values, `
 value in request bodies (only field names and types are kept).
 
 * Any language, reverse proxy in front of the app:
-  `mitmdump --mode reverse:http://localhost:5000 -p 8080 -s forwarder/mitm_addon.py --set apiinv_server=https://YOUR-SITE --set apiinv_project=1 --set apiinv_key=aik_xxx --set apiinv_sample=0.2 --set "apiinv_exclude=/health*"`
+  `mitmdump --mode reverse:http://localhost:5000 -p 8080 -s forwarder/mitm_addon.py --set apiinv_server=https://YOUR-SITE --set apiinv_project=1 --set apiinv_key=aik_xxx`
+  (add `--set apiinv_sample=0.2` and `--set "apiinv_exclude=/health*"` on a busy site)
 * Python: `app.add_middleware(CaptureMiddleware, server=..., project_id=..., api_key=...)` (FastAPI/Starlette) or
   `app.wsgi_app = WSGICaptureMiddleware(app.wsgi_app, ...)` (Flask/Django).
 * Options: `sample` (0 to 1), `exclude` (path patterns), `redact`, `responses` (send response bodies or not).

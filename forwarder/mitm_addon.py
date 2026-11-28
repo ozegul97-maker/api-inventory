@@ -28,6 +28,14 @@ from forwarder.core import Forwarder, Policy, flow_to_event
 log = logging.getLogger("forwarder")
 
 
+def _to_float(text, default=1.0):
+    try:
+        return float(text)
+    except (TypeError, ValueError):
+        log.warning("apiinv_sample=%r is not a number, sending every request", text)
+        return default
+
+
 class ApiInventoryForwarder:
     def __init__(self):
         self.fwd: Forwarder | None = None
@@ -40,7 +48,7 @@ class ApiInventoryForwarder:
         loader.add_option("apiinv_project", int, 0, "Project id (the number in /p/<id>)")
         loader.add_option("apiinv_key", str, "", "Your API key (Captures tab)")
         loader.add_option("apiinv_host", str, "", "Only forward this host, e.g. localhost:5000")
-        loader.add_option("apiinv_sample", float, 1.0, "Share of requests to send, 0 to 1")
+        loader.add_option("apiinv_sample", str, "1.0", "Share of requests to send, 0 to 1 (e.g. 0.2)")
         loader.add_option("apiinv_exclude", str, "", "Comma separated path patterns never sent")
         loader.add_option("apiinv_redact", bool, True, "Remove tokens, cookies and body values")
         loader.add_option("apiinv_responses", bool, True, "Send response bodies")
@@ -54,7 +62,7 @@ class ApiInventoryForwarder:
             return
         if self.fwd:
             self.fwd.close()
-        self.policy = Policy(o.apiinv_sample, o.apiinv_exclude.split(","), o.apiinv_host.split(","))
+        self.policy = Policy(_to_float(o.apiinv_sample), o.apiinv_exclude.split(","), o.apiinv_host.split(","))
         self.redact, self.responses = o.apiinv_redact, o.apiinv_responses
         self.fwd = Forwarder(o.apiinv_server, o.apiinv_project, o.apiinv_key, "Live capture",
                              o.apiinv_batch, o.apiinv_interval)

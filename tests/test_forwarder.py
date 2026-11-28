@@ -192,3 +192,24 @@ def test_forwarder_zip_and_captures_panel(tmp_path):
     names = zipfile.ZipFile(io.BytesIO(r.content)).namelist()
     assert r.status_code == 200 and "forwarder/middleware.py" in names and "forwarder/mitm_addon.py" in names
     assert not any("pycache" in n for n in names)
+
+
+def test_mitm_addon_accepts_every_option_from_the_command_line():
+    """mitmproxy cannot parse float options, so every option must use a supported type."""
+    import subprocess, sys
+    import pytest
+    pytest.importorskip("mitmproxy")
+    exe = [sys.executable, "-m", "mitmproxy.tools.main"]
+    code = ("import sys; from mitmproxy.tools.main import mitmdump; sys.argv=['mitmdump','-q','-s','forwarder/mitm_addon.py',"
+            "'--set','apiinv_sample=0.2','--set','apiinv_exclude=/health*,/admin/*','--set','apiinv_redact=true',"
+            "'--set','apiinv_project=1','--set','apiinv_key=k','--set','apiinv_server=http://127.0.0.1:9','-p','0','--mode','reverse:http://127.0.0.1:1'];"
+            "mitmdump()")
+    p = subprocess.Popen([sys.executable, "-c", code], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    try:
+        p.wait(timeout=6)
+        out = p.stdout.read()
+        assert "Failed to parse option" not in out and "Error logged" not in out, out
+    except subprocess.TimeoutExpired:
+        p.kill()                                           # still running = started fine
+        out = p.stdout.read()
+        assert "Failed to parse option" not in out, out

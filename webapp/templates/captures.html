@@ -16,20 +16,19 @@
 <p><a href="/forwarder.zip">Download the capture kit</a> and unzip it next to your app. Then pick one:</p>
 <h3 style="margin:14px 0 4px">A. Any language: put the proxy in front of your app</h3>
 <p class="hint" style="margin-top:0">Needs <code>pip install mitmproxy</code>. Visitors connect to port 8080; the proxy passes everything to your app on port 5000. Point your domain or load balancer at the proxy.</p>
-<pre class="mono scroll" style="background:#f3f5f6;padding:10px;border-radius:6px">mitmdump --mode reverse:http://localhost:5000 -p 8080 -s forwarder/mitm_addon.py \
-  --set apiinv_server={{ base_url }} --set apiinv_project={{ project.id }} --set apiinv_key={{ api_key }} \
-  --set apiinv_sample=0.2 --set "apiinv_exclude=/health*,/admin/*"</pre>
+<pre class="mono scroll" style="background:#f3f5f6;padding:10px;border-radius:6px;white-space:pre-wrap;word-break:break-all">mitmdump --mode reverse:http://localhost:5000 -p 8080 -s forwarder/mitm_addon.py --set apiinv_server={{ base_url }} --set apiinv_project={{ project.id }} --set apiinv_key={{ api_key }}</pre>
+<p class="hint" style="margin-top:6px">Type it as one line. Everything is sent by default. Results appear after 500 requests or 5 minutes; press Ctrl+C to send the rest straight away. Add <code>--set apiinv_batch=20</code> to see results sooner while testing. On a busy site you can also add <code>--set apiinv_sample=0.2</code> (send 20%) and <code>--set "apiinv_exclude=/health*,/admin/*"</code> (never send these paths).</p>
 <h3 style="margin:14px 0 4px">B. Python app (FastAPI, Flask, Django): two lines</h3>
 <pre class="mono scroll" style="background:#f3f5f6;padding:10px;border-radius:6px"># FastAPI / Starlette
 from forwarder.middleware import CaptureMiddleware
 app.add_middleware(CaptureMiddleware, server="{{ base_url }}", project_id={{ project.id }},
-                   api_key="{{ api_key }}", sample=0.2, exclude=["/health*"])
+                   api_key="{{ api_key }}")
 
 # Flask / Django (any WSGI app)
 from forwarder.middleware import WSGICaptureMiddleware
 app.wsgi_app = WSGICaptureMiddleware(app.wsgi_app, server="{{ base_url }}", project_id={{ project.id }},
-                                     api_key="{{ api_key }}", sample=0.2)</pre>
-<p class="hint"><b>sample</b> is the share of requests sent (0.2 = 20%). Requests are sent in batches of 500 or every 5 minutes, and each batch shows up in the history below as one capture. Keep the API key out of public code: read it from an environment variable. Response bodies are sent so personal-data leaks can be found, then discarded here; add <code>responses=False</code> (or <code>--set apiinv_responses=false</code>) to skip them.</p></div>
+                                     api_key="{{ api_key }}")</pre>
+<p class="hint">Optional for busy sites: add <code>sample=0.2</code> (send 20% of requests) and <code>exclude=["/health*"]</code> (never send these paths). Requests are sent in batches of 500 or every 5 minutes, and each batch shows up in the history below as one capture. Keep the API key out of public code: read it from an environment variable. Response bodies are sent so personal-data leaks can be found, then discarded here; add <code>responses=False</code> (or <code>--set apiinv_responses=false</code>) to skip them.</p></div>
 <div class="panel"><h2>Check a live website with the Chrome extension</h2>
 <p>For a site you own or have permission to test. The extension reads the traffic of one tab, keeps only the domains you choose, removes passwords and tokens, and sends the rest here for the security checks.</p>
 <ol>
